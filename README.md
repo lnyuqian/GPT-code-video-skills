@@ -9,7 +9,7 @@
   <a href="./i18n/README.ja.md">日本語</a>
 </p>
 
-> **GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 全平台都适用！**  
+> **> **GPT、Claude、Gemini、Muse、豆包工作、千问、MiniMax、Kimi 全平台都适用！主流视频模型（如可灵、Seedance 等）也均可使用：先由前面提到的 AI 拆解并给出提示词，再复制到对应视频模型中直接生成。****  
 > 一站式 **AI 代码生成视频、参考视频逆向取证与提示词反推、高保真视频复刻与纯代码动画导演 Agent Skill** —— 全套采用原创模块化架构，内置**零依赖本地视频解析与 6 语种交互网页/PDF 报告引擎**、**3 级省 Token 拆片档案规范（`DOSSIER.md`）**、**高保真复刻工程标准与双语提示词蓝图**、**8 赛道开源视频生态离线精选 + GitHub 实时检索工具**，以及**纯代码 1080p60 有声视频自主导演 SOP**。  
 > 完整兼容 **GPT（Codex / ChatGPT）**、**Claude（Claude Code / Claude Desktop）**、**Gemini（Antigravity / Gemini CLI）**、**Muse**、**豆包工作**、**千问（Qwen）**、**MiniMax**、**Kimi** 以及 Cursor / Windsurf 等主流 AI 模型与编程助手。
 
