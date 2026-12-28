@@ -1,0 +1,1512 @@
+{
+  "schema_version": 1,
+  "project": {
+    "title": "谁说上班要起床｜Muse 53s 成片逐镜反推",
+    "source_url": "https://x.com/e2iwe/status/2137125417576473046",
+    "source_author": "@e2iwe（Eva）",
+    "source_post": "谁说上班要起床｜muse 一次生成成功（2026-12-27）",
+    "source_duration": 53.0,
+    "aspect_ratio": "16:9",
+    "resolution": "2560x1440（源片）；本机下载分析用 1280x720",
+    "source_fps": 30,
+    "target_models": [
+      "muse",
+      "seedance",
+      "kling",
+      "veo",
+      "generic"
+    ],
+    "model_limits": {
+      "muse": 10,
+      "seedance": 15,
+      "kling": 10,
+      "veo": 8
+    },
+    "style_bible_zh": "高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光",
+    "style_bible_en": "high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light",
+    "method_note": "依据原片逐帧画面、帧差峰值、局部高密帧与本地 Whisper large-v3-turbo 中文转写反推；22 个镜头 = 20 个硬切 + 1 次布料擦镜转场（f550/18.333s，f542–f554 被青绿色外套遮挡）：f0/f60/f125/f193/f245/f320/f390/f468/f516/f550/f609/f670/f750/f839/f929/f1023/f1111/f1200/f1283/f1351/f1429/f1491/f1590；不是原作者原始提示词，技巧与镜头运动均标为推断。",
+    "config_note": "Muse 单条上限存在 10s 与 30s 两种口径（muse-video-replica 旧笔记 vs muse-video-prompt-skill 2026-12-25 实测）。本包按保守 10s 分 8 组（每组 ≤8.634s）；若你的 Muse 入口支持 30s，可将 model_limits.muse 改为 30 后重新 build，分组不受影响。"
+  },
+  "assets": {
+    "characters": [
+      {
+        "id": "MIA",
+        "name": "米娅（女主）",
+        "bible_zh": "【睡衣素颜态】米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。\n【通勤妆造态】米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。",
+        "bible_en": "[Sleepwear, bare-faced] Mia: woman in her mid-20s, soft oval face, fair skin with rosy cheeks, large dark-brown eyes, long voluminous dark-brown curls (loose and messy at this stage, no glasses); cream button-up pajama set with thin orange piping and matching pants, barefoot, sleepy and soft.\n[Commute look] Mia (commute look): woman in her mid-20s, soft oval face, fair skin with rosy cheeks, large dark-brown eyes, voluminous dark-brown curls in a messy high bun tied with an orange scrunchie and loose curls by her face, amber round glasses; cream ribbed turtleneck, teal quilted cropped puffer jacket, orange-brown crossbody bag with orange strap across her chest, charcoal wide-leg jeans, cream socks with orange stripes, cream-and-orange retro sneakers."
+      },
+      {
+        "id": "BOT",
+        "name": "小布（BUDDY，机器人管家）",
+        "bible_zh": "小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "bible_en": "Buddy (BOT): knee-high cream-white miniature service robot with a big rounded head and a single glossy black face screen showing two glowing cyan vertical bar eyes (which can curve into happy ^ ^ arcs), orange circular ear-like discs on each side of the head; small white cylindrical torso with a short cyan chest light, orange joints, two chunky rolling wheels with orange hubs instead of legs; 4–6 slim white mechanical arms with orange joints hide in its back and unfold when needed; wears black retro aviator goggles when driving."
+      },
+      {
+        "id": "MAN",
+        "name": "男同事",
+        "bible_zh": "男同事：约 30 岁的东亚男性，微乱的黑色短发、圆脸、细框眼镜、带一点没睡醒的胡茬；穿皱巴巴的白色长袖衬衫（袖子挽到小臂）、松松垮垮的深蓝领带、黑色单肩包；右手捏着一个咬了一口的白胖包子，神情疲惫又震惊。",
+        "bible_en": "Male colleague: East Asian man around 30, slightly messy short black hair, round face, thin-rimmed glasses, a hint of stubble; rumpled white long-sleeve shirt with sleeves rolled to the forearms, a loosely knotted navy tie, black shoulder bag; holding a half-eaten white steamed bun in his right hand, looking exhausted and astonished."
+      }
+    ],
+    "locations": [
+      {
+        "id": "BEDROOM",
+        "name": "晨光卧室",
+        "bible_zh": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。",
+        "bible_en": "vintage-modern bedroom: forest-green wainscoting and carved wooden cabinets, tall arched multi-pane windows revealing a city skyline in golden-orange morning light, cream upholstered headboard; orange-and-white gingham blanket over cream striped bedding, patterned rug on wood floor, warm pleated lamps, plants and framed pictures."
+      },
+      {
+        "id": "CITY",
+        "name": "金秋未来都市 / 螺旋高架",
+        "bible_zh": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。",
+        "bible_en": "futuristic Shanghai-like city on a golden autumn morning: golden ginkgo and plane trees, warm orange haze, glass skyscrapers and Oriental-Pearl-style tower silhouettes; stacked spiral elevated roads, a crosswalk crowded with bed-vehicles and pedestrians, glass office-tower entrance, everything backlit by soft sunrise."
+      },
+      {
+        "id": "OFFICE",
+        "name": "玻璃写字楼入口广场",
+        "bible_zh": "现代玻璃幕墙写字楼入口广场：高大的蓝灰色玻璃塔楼、金色灯带与旋转门、入口两侧的暖光立柱和盆栽，前面是印着秋日树影的湿润石材地面；周围有穿风衣或西装的上班族走过，金叶行道树和远处的城市高塔浸在暖金晨光里。",
+        "bible_en": "forecourt of a modern glass office tower: tall blue-grey glass facade, gold light strips and a revolving door, warm-lit bollards and planters at the entrance, wet stone pavement dappled with autumn tree shadows; office workers in coats and suits pass by, golden street trees and distant city towers glowing in warm morning light."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 2.0,
+      "dur": 2.0,
+      "title": "6:59 的闹钟与按掉它的手指",
+      "mode": "i2v",
+      "first_frame": "frames/S01_first.jpg",
+      "image_prompt": {
+        "zh": "大特写，暖金色清晨。米娅（约25岁、白皙圆脸、深棕色蓬松长卷发披散、没戴眼镜、米白细橙边条纹睡衣）侧卧在奶油色枕头上，双手垫在脸下，闭眼安睡，一缕卷发垂在脸颊；右下前景是蓬松的橙白格纹被角；左下前景木质床头柜上放着一只奶油白圆角电子闹钟，橙色七段数码管清晰显示“6:59”，钟面朝镜头；背景是虚化的墨绿卧室、暖色台灯和拱形窗金色光斑。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Extreme close-up, warm golden morning. Mia (woman in her mid-20s, fair round face, long voluminous dark-brown curls loose, no glasses, cream pajamas with thin orange piping) sleeps on her side on a cream pillow, hands tucked under her cheek, eyes closed, one curl falling across her face; plush orange-and-white gingham quilt corner in the lower-right foreground; on the wooden nightstand in the lower-left foreground sits a rounded cream digital alarm clock, orange seven-segment digits clearly reading '6:59' facing camera; blurred forest-green bedroom, warm lamp and golden arched-window bokeh behind. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "固定机位大特写，无推拉摇移。0–1.0秒：一根奶油白配橙色的细长机器人手指从画面左上角轻轻探入，向右下伸向闹钟顶部；1.0–1.3秒：指尖按下闹钟顶部橙色按钮，数码管“6:59”翻成“7:00”，发出一声很轻的电子提示音；1.3–2.0秒：手指悄悄缩回画外，米娅始终闭眼，嘴角浮起一点满足的睡意微笑，卷发随呼吸轻颤。",
+        "en": "Locked-off extreme close-up, no push-in or pan. 0-1.0s: a slender cream-white robot finger with orange joints gently enters from the upper-left and reaches down toward the clock; 1.0-1.3s: the fingertip presses the clock's orange top button and the digits flip from '6:59' to '7:00' with a tiny soft electronic beep; 1.3-2.0s: the finger quietly withdraws off-frame, Mia's eyes remain closed, a tiny contented sleepy smile appears, her curls trembling with each breath."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "安静卧室底噪，轻柔均匀的呼吸声；约 1.0 秒处一声短促、温和的电子提示音，随后恢复安静。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S01_first.jpg",
+          "frames/S01_mid.jpg",
+          "frames/S01_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场闹钟橙色数码管读数为 6:59。",
+          "约 1 秒处一根奶油白/橙色机器人手指入画，按下闹钟顶部按钮，读数翻成 7:00。",
+          "米娅全程闭眼保持侧卧，结尾嘴角轻微笑意。"
+        ],
+        "uncertainties": [
+          "按闹钟的是小布的哪只手、是否触发真实闹铃无法仅凭这一镜确认；提示音的音色为推断。"
+        ]
+      },
+      "muse": {
+        "logline": "清晨 6:59，小布伸出一根手指，悄悄替她把闹钟按到 7:00，她继续安心睡。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布只露出奶油白配橙色的细长手指与橙色关节。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 镜头贴近床头：左下前景是奶油白圆角电子闹钟（先显示 6:59 后变 7:00），右下前景是橙白格纹被角，米娅睡在中间奶油色枕头上，背景虚化。",
+        "beats": [
+          "0–1.0秒：机器人手指从左上方探入，伸向闹钟顶部。",
+          "1.0–1.3秒：指尖按下橙色按钮，“6:59”翻成“7:00”，一声轻电子提示音。",
+          "1.3–2.0秒：手指缩回，米娅闭眼微笑，卷发随呼吸微颤。"
+        ],
+        "camera": "固定机位，大特写；禁止推拉、摇移、变焦与手持抖动。",
+        "sound": "安静卧室底噪，轻柔呼吸声；约 1.0 秒一声短促温和的电子提示音，随后安静。",
+        "restrictions": "闹钟必须保持清晰可读，读数严格由 6:59 变为 7:00；米娅不睁眼、不起身、不换脸；只出现一根机器人手指；不生成字幕、水印或多余文字；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=35–96%，y=6–88%",
+        "电子闹钟": "x=2–27%，y=55–97%（数字最后一位为个位分钟）",
+        "机器人手指入画区": "x=0–20%，y=4–32%（约 1 秒入画）",
+        "橙白格纹被角": "x=55–100%，y=52–100%"
+      }
+    },
+    {
+      "id": "S02",
+      "start": 2.0,
+      "end": 4.167,
+      "dur": 2.167,
+      "title": "小布展开机械臂",
+      "mode": "i2v",
+      "first_frame": "frames/S02_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景。画面前景左下是大幅虚化的橙白格纹毯；毯子后探出小布（奶油白圆滚滚机器人：大圆头、黑色面屏、两只青蓝色发光竖条眼、头侧橙色圆片、胸口青色短灯、两只橙色轮毂滚轮）。它刚从虚化毯后探出头，好奇地看向镜头右前方；背景是墨绿护墙板、雕花木柜、高挑拱形格子窗和窗外晨光中的城市，右侧金橙晨光洒在木地板与花纹地毯上。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium shot. A large out-of-focus orange-and-white gingham blanket fills the lower-left foreground; peeking from behind it is Buddy (cream-white round robot: big round head, black face screen, two glowing cyan vertical bar eyes, orange circular discs on the head sides, short cyan chest light, two chunky rolling wheels with orange hubs). He has just peeked out and looks curiously toward camera right; behind him are forest-green wainscoting, a carved wooden cabinet, tall arched grid windows and a sunlit city skyline, golden morning light raking across the wood floor and patterned rug. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中景，镜头固定并略微后拉。0–0.8秒：小布从前景虚化的橙白格纹毯后探出圆脑袋，青色竖条眼快速眨两下，歪头看向床边；0.8–1.6秒：它滚进房间一点，背后“咔嗒”展开四条细长白色机械臂（橙色关节），向两侧举成扇形，轮子在地板上轻轻滚动；1.6–2.167秒：它收起半圈手臂，身体前倾，两只手伸向画面右下方的格纹毯边缘，眼睛亮起期待的光。",
+        "en": "Eye-level medium shot, camera locked with a slight pull-back. 0-0.8s: Buddy peeks his round head from behind the blurred gingham blanket in the foreground, his cyan eyes blink twice as he tilts his head toward the bed; 0.8-1.6s: he rolls a little into the room and four slender cream-white mechanical arms with orange joints click open from his back into a fan on both sides while his wheels trundle over the floor; 1.6-2.167s: he folds half the arms in, leans forward and reaches two hands toward the gingham blanket edge at lower right, eyes bright with anticipation."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "轻快的机器人伺服嗡鸣、背后机械臂展开的“咔嗒咔嗒”声、小轮子在木地板上滚动的轻响，末尾一声俏皮的电子上扬“哔”；俏皮摇摆风配乐起。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S02_first.jpg",
+          "frames/S02_mid.jpg",
+          "frames/S02_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场小布从前景虚化的橙白格纹毯后探出头。",
+          "中段它背后展开多条（可见约 4 条）白色橙关节机械臂，呈扇形举起。",
+          "结尾它双手伸向前景格纹毯边缘。"
+        ],
+        "uncertainties": [
+          "展开机械臂的精确数量（可见 4 条，部分可能重叠）；背景具体摆件细节因景深虚化不确定。"
+        ]
+      },
+      "muse": {
+        "logline": "小布从毯子后探出头，像小蜘蛛一样展开背后的机械臂，准备叫醒主人。",
+        "character": "小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 前景左下是虚化的橙白格纹毯，小布从毯后探出；背景可见墨绿墙板、拱形格子窗、右侧木柜与餐桌一角，晨光从右后方窗户照入。",
+        "beats": [
+          "0–0.8秒：小布从虚化的格纹毯后探头，青色眼睛眨两下。",
+          "0.8–1.6秒：滚进房间，背后四条白色机械臂“咔嗒”展开成扇形。",
+          "1.6–2.167秒：手臂半收，身体前倾，双手伸向画面右下方的毯边。"
+        ],
+        "camera": "平视中景，固定机位并极缓慢后拉；不切镜。",
+        "sound": "轻快的机器人伺服嗡鸣、背后机械臂展开的“咔嗒咔嗒”声、小轮子在木地板上滚动的轻响，末尾一声俏皮的电子上扬“哔”；俏皮摇摆风配乐起。",
+        "restrictions": "小布外观与青色眼睛必须稳定；机械臂数量保持 4 条且关节结构清晰，不增不减；米娅不入镜；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "小布头部": "x=30–78%，y=28–90%",
+        "前景虚化格纹毯": "x=0–45%，y=55–100%",
+        "拱形窗与街景": "x=32–100%，y=0–55%"
+      }
+    },
+    {
+      "id": "S03",
+      "start": 4.167,
+      "end": 6.433,
+      "dur": 2.266,
+      "title": "整条被子被抽走",
+      "mode": "i2v",
+      "first_frame": "frames/S03_first.jpg",
+      "image_prompt": {
+        "zh": "固定机位卧室宽景。画面左侧是一张奶油色软包床头的木床，米娅（蓬松深棕长卷发披散、米白细橙边条纹睡衣、没戴眼镜）侧睡在枕头上，身上盖着橙白格纹毯；小布在床尾右侧，双手抓住毯子一角，背后伸出两条辅助机械臂；高挑拱形格子窗外是金橙晨光中的城市，墨绿墙板、木地板、花纹地毯、暖色台灯和绿植填满空间。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Locked-off wide bedroom shot. On the left is a wooden bed with a cream upholstered headboard; Mia (loose voluminous dark-brown curls, cream pajamas with thin orange piping, no glasses) sleeps on her side on a pillow under an orange-and-white gingham blanket. Buddy stands at the right foot of the bed gripping a blanket corner with two hands while two extra mechanical arms extend from his back. Tall arched grid windows reveal a golden-orange morning skyline; forest-green walls, wood floor, patterned rug, warm lamps and plants fill the room. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "固定机位卧室宽景，无切镜。0–1.1秒：小布双手抓住橙白格纹毯的被角，轻快地向床尾一扯，整条毯子顺滑地从米娅肩头滑走，露出她完整的米白条纹睡衣；1.1–1.9秒：小布把毯子在床侧一抖一卷，卷成整齐的圆筒，米娅下意识蜷起赤脚、缩了缩肩膀；1.9–2.266秒：毯子被小布放到床尾右侧，米娅仍躺在空床上，乱卷发铺在枕头两侧，眉头轻皱，开始迷迷糊糊地睁眼又没睁开。",
+        "en": "Locked-off wide bedroom shot, no cuts. 0-1.1s: Buddy grabs the gingham blanket corner and briskly pulls it toward the foot of the bed; the whole blanket slides off Mia's shoulders in one smooth motion, revealing her full striped pajamas; 1.1-1.9s: Buddy shakes and rolls the blanket at the bedside into a neat cylinder while Mia reflexively curls her bare toes and hunches her shoulders; 1.9-2.266s: the rolled blanket rests at the right foot of the bed, Mia still lies on the empty bed, messy curls spread on the pillow, brow furrowing as she almost opens her eyes but doesn't."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "被单被抽走时顺滑的“唰”声与布料抖动声、小布轮子在木地板上挪动的轻响、米娅的一声迷糊鼻音；俏皮摇摆风配乐持续。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S03_first.jpg",
+          "frames/S03_mid.jpg",
+          "frames/S03_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "宽景构图：米娅在画面左侧床上熟睡，小布在床尾右侧。",
+          "小布抓住橙白格纹毯，把整条毯子抽走、卷成筒状放到床侧。",
+          "结尾米娅仍躺在没有毯子的床上，条纹睡衣完整可见，头微动。"
+        ],
+        "uncertainties": [
+          "毯子是否真的在一秒多内自动卷成整齐圆筒属于卡通夸张手法；米娅结尾是否想睁眼不完全清晰。"
+        ]
+      },
+      "muse": {
+        "logline": "小布利落地把整条格纹毯从米娅身上抽走卷好，她还赖在床上不想醒。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 书桌/餐桌和木柜位于右后方；床斜放于画面左侧，米娅睡在左上，床尾朝向右下；小布位于床尾右侧。",
+        "beats": [
+          "0–1.1秒：小布一扯毯角，整条橙白格纹毯从米娅肩头滑到床尾，露出条纹睡衣。",
+          "1.1–1.9秒：小布把毯子抖卷成圆筒，米娅蜷起脚、缩肩。",
+          "1.9–2.266秒：毯子被放到床侧，米娅躺在空床上，卷发散开，眉头微皱。"
+        ],
+        "camera": "固定机位宽景，不推拉不摇移；全镜一镜到底。",
+        "sound": "被单被抽走时顺滑的“唰”声与布料抖动声、小布轮子在木地板上挪动的轻响、米娅的一声迷糊鼻音；俏皮摇摆风配乐持续。",
+        "restrictions": "毯子只有一条且全程保持橙白格纹；米娅睡衣保持米白条纹；米娅不真正坐起；小布机械臂不穿模；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "床与米娅": "x=0–58%，y=26–94%",
+        "小布": "x=58–90%，y=38–94%",
+        "拱形窗": "x=28–96%，y=2–55%"
+      }
+    },
+    {
+      "id": "S04",
+      "start": 6.433,
+      "end": 8.167,
+      "dur": 1.734,
+      "title": "橡皮人式晨间拉伸",
+      "mode": "i2v",
+      "first_frame": "frames/S04_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景。米娅（深棕蓬松卷发披散、米白细橙边条纹睡衣、没戴眼镜）半躺在床上，刚被小布抓住右手腕；小布站在床边右侧，奶油白圆头、黑面屏青色竖条眼、橙色轮毂，背后伸出两条细长机械臂撑在床沿。背景是墨绿与奶油色墙板、雕花木柜、两扇高大拱形格子窗、桌上暖灯与绿植；金色晨光从右后方射入形成轮廓光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium shot. Mia (loose voluminous dark-brown curls, cream pajamas with thin orange piping, no glasses) is half-reclining on the bed, her right wrist just caught by Buddy; Buddy stands at the right side of the bed with a cream round head, black face screen with cyan bar eyes, orange wheel hubs, two extra slender mechanical arms braced on the bed edge. Behind them are forest-green and cream wall panels, a carved cabinet, two tall arched grid windows, a warm table lamp and plants; golden morning sun creates rim light from the back right. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中景，固定机位。0–0.45秒：小布双手抓住米娅的一只手和手腕，轻轻往上一提，米娅像没骨头一样被拉离枕头；0.45–1.05秒：小布把她整个人举过头顶，米娅在它头顶弯成一道夸张的拱桥——头朝下、卷发垂落、两条腿软软地晃荡，她全程闭着眼、一脸认命；1.05–1.45秒：小布把她往下轻放，她像弹簧一样回弹成盘腿坐姿，睡衣与卷发随之弹动；1.45–1.734秒：她歪着头坐在床上，眼皮半耷拉，小布用一只手稳稳扶着她的前臂，像是完成了一套晨间拉伸。",
+        "en": "Eye-level medium shot, locked-off camera. 0-0.45s: Buddy grips Mia's hand and wrist and gently pulls her upward, lifting her off the pillow like a rag doll; 0.45-1.05s: Buddy hoists her whole body over its head and Mia bends into an exaggerated arch above it, head hanging down, curls dangling, legs swinging loosely, eyes shut with a resigned expression; 1.05-1.45s: Buddy lowers her and she springs upright into a cross-legged seated pose, pajamas and curls bouncing; 1.45-1.734s: she sits there head tilted and eyelids half-closed while Buddy steadies her forearm, as if completing a morning stretch routine."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "卡通橡胶般的“吱呀—啵”拉伸音、机器人伺服转动声、米娅半梦半醒的一声轻哼；配乐加入俏皮的拨弦滑音。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S04_first.jpg",
+          "frames/S04_mid.jpg",
+          "frames/S04_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场小布在床边抓住躺在床上的米娅的手臂。",
+          "中段米娅被举到小布头顶，身体像橡皮一样向后弯成拱形，确实离开床面。",
+          "结尾米娅被摆成盘腿坐姿，半睁眼、表情无奈，小布扶着她。"
+        ],
+        "uncertainties": [
+          "米娅被弯折的精确角度和四肢在快速运动中有动态模糊，只能描述为夸张卡通弯折；她是否说了什么不可辨。"
+        ]
+      },
+      "muse": {
+        "logline": "小布把半梦半醒的米娅像橡皮一样举起来对折拉伸，再把她摆成坐姿。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 两扇拱形格子窗在人物后方，右侧透进晨光；小布位于床边右侧，米娅位于床面中央偏左。",
+        "beats": [
+          "0–0.45秒：小布抓住米娅手臂把她往上拉离枕头。",
+          "0.45–1.05秒：米娅被举过小布头顶，身体夸张地弯成拱形，卷发和双腿垂下。",
+          "1.05–1.45秒：小布把她放下，她弹成盘腿坐姿。",
+          "1.45–1.734秒：米娅歪头半睁眼，小布扶着她的前臂。"
+        ],
+        "camera": "平视中景，固定机位；人物在画幅中央偏左完成上下移动，镜头不跟随不切换。",
+        "sound": "卡通橡胶般的“吱呀—啵”拉伸音、机器人伺服转动声、米娅半梦半醒的一声轻哼；配乐加入俏皮的拨弦滑音。",
+        "restrictions": "人物必须保持同一张脸和睡衣；拉伸是卡通式弹性形变，不出现断肢、多肢或真实受伤；小布不离开地面；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅（坐姿）": "x=8–52%，y=28–96%",
+        "米娅（被举起时的运动区域）": "x=14–62%，y=2–70%",
+        "小布": "x=54–88%，y=28–95%"
+      }
+    },
+    {
+      "id": "S05",
+      "start": 8.167,
+      "end": 10.667,
+      "dur": 2.5,
+      "title": "多臂机器人替她刷牙",
+      "mode": "i2v",
+      "first_frame": "frames/S05_first.jpg",
+      "image_prompt": {
+        "zh": "近景俯拍，略微高角度。米娅（深棕卷发凌乱、米白细橙边条纹睡衣、没戴眼镜）闭眼仰躺在奶油色枕头上，脖子套着一只蓬松的奶油色 U 型护颈枕，双手交叠放在胸前；小布在她右后方（画面右侧），大圆头、黑面屏青色竖条眼、张开的圆形小嘴似的发光图案，两只橙色关节的手从两侧扶住她的头；一根白色橙头的电动牙刷从左侧伸向她的嘴边，刷毛上已有一点白色牙膏沫。背景是虚化的墨绿卧室、暖色台灯和拱形窗；金色晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Close-up, slightly high angle. Mia (messy dark-brown curls, cream pajamas with thin orange piping, no glasses) lies back with eyes closed on a cream pillow, a plush cream U-shaped travel neck pillow around her neck, hands folded on her chest; Buddy is behind her at frame right with its big round head, black face screen, cyan bar eyes and a little glowing open-mouth happy mark, two orange-jointed hands cradling her head from both sides; a white-and-orange electric toothbrush extends from the left toward her lips, bristles tipped with a little white toothpaste foam. Blurred forest-green bedroom, warm lamp and arched windows behind; golden morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "高角度近景，固定机位并极缓慢下压。0–0.8秒：小布一只手托住米娅左脸颊，另一只手把白色电动牙刷送到她微张的嘴边，刷毛贴上上排牙齿开始左右刷洗，她闭着眼、脸颊被挤得一鼓一鼓；0.8–1.6秒：更多白色泡沫从嘴角冒出，米娅眉头轻皱、发出含糊的“嗯——”，小布多伸一只手扶稳她的下巴继续刷下排牙齿；1.6–2.03秒：牙刷移开，小布另一只手从画面右侧举起一个粉橙色小喷头，朝她微张的嘴里喷出一股细水雾，冲掉泡沫；2.03–2.5秒：米娅闭眼嘟起嘴像小孩一样把泡沫吐净，脸上挂着水珠，仍没睁眼。",
+        "en": "Slightly high-angle close-up, locked-off camera with a very slow settle down. 0-0.8s: one of Buddy's hands cradles Mia's left cheek while another brings a white electric toothbrush to her parted lips; the bristles meet her upper teeth and scrub side to side, her cheek squishing in and out while her eyes stay shut; 0.8-1.6s: white foam wells up at the corners of her mouth, Mia furrows her brow and hums a muffled sleepy 'mmm', and Buddy brings in an extra hand to steady her chin while brushing her lower teeth; 1.6-2.03s: the brush withdraws and Buddy lifts a small pink-orange spout from frame right, spraying a fine mist of water into her open mouth to rinse the foam; 2.03-2.5s: eyes still closed, Mia purses her lips and spits out the foam like a child, water droplets on her face, not opening her eyes."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "电动牙刷的“嗡嗡”震动声、越来越丰富的白色泡沫气泡声、喷水头的“嘶——”细雾声、米娅含糊的“嗯——”；俏皮配乐持续。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S05_first.jpg",
+          "frames/S05_mid.jpg",
+          "frames/S05_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "米娅戴奶油色 U 型护颈枕仰躺，穿米白条纹睡衣，闭眼。",
+          "小布从画面右侧用多条白色橙关节机械臂扶住她的头并替她刷牙，中段嘴周白色泡沫明显。",
+          "结尾小布举起粉橙色喷头朝她嘴里喷水雾，米娅仍闭眼。"
+        ],
+        "uncertainties": [
+          "喷头具体是什么器具、喷出的是清水还是漱口水无法从画面确认；多只机械手的准确数量部分重叠看不全。"
+        ]
+      },
+      "muse": {
+        "logline": "小布用好几只手托着戴护颈枕的米娅，替她刷牙、冲水，她全程闭眼享受。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 背景严重虚化：右上是暖色褶皱台灯和墨绿墙板，左后方为拱形格子窗的暖光，米娅仰躺在奶油色枕头上，小布在画面右侧后方。",
+        "beats": [
+          "0–0.8秒：小布托住米娅脸颊，把白色电动牙刷送到她嘴边开始刷上排牙。",
+          "0.8–1.6秒：白泡沫在嘴角堆积，米娅皱眉含糊哼声，另一只手扶住她下巴继续刷。",
+          "1.6–2.03秒：牙刷移开，小布从右侧用粉橙色喷头朝她嘴里喷细水雾。",
+          "2.03–2.5秒：米娅闭眼嘟嘴吐掉泡沫，脸上挂水珠。"
+        ],
+        "camera": "略高角度近景，固定机位并极缓慢下压；不切镜，米娅始终占据画面中央。",
+        "sound": "电动牙刷的“嗡嗡”震动声、越来越丰富的白色泡沫气泡声、喷水头的“嘶——”细雾声、米娅含糊的“嗯——”；俏皮配乐持续。",
+        "restrictions": "米娅保持仰躺闭眼，不抬头不接牙刷；U 型枕保持奶油色蓬松；小布机械臂动作清晰但不要多于 5 只手同时入画；水雾与泡沫不要糊满全屏；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=24–70%，y=8–82%",
+        "U 型护颈枕": "x=4–68%，y=28–96%",
+        "小布头部": "x=64–98%，y=4–44%",
+        "牙刷入画区": "x=0–42%，y=32–64%",
+        "喷头入画区": "x=62–99%，y=44–78%（约 1.6 秒后）"
+      }
+    },
+    {
+      "id": "S06",
+      "start": 10.667,
+      "end": 13.0,
+      "dur": 2.333,
+      "title": "透明洁面罩与旋转滚刷",
+      "mode": "i2v",
+      "first_frame": "frames/S06_first.jpg",
+      "image_prompt": {
+        "zh": "正面大特写，平视。米娅的脸占满画面中央，头上套着一个透明玻璃质感的圆润拱形洁面罩（边缘是奶油白描边），罩内左右两侧各有一只薄荷绿与白色相间的圆柱形滚刷正压在她的脸颊上，把她的脸挤得鼓鼓的、嘴唇被挤成波浪；罩内飞溅着细小水珠与白泡沫；小布在罩子后上方只露出大圆头、黑色面屏上弯成开心的 ^ ^ 青色眼睛，两只橙色关节的白手从左右扶住罩子边缘。背景是墨绿卧室、暖色台灯、拱形窗和金色晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Frontal extreme close-up, eye level. Mia's face fills the center, enclosed in a rounded clear glass-like cleansing dome with a cream rim; inside, two mint-green-and-white cylindrical scrubber rollers press into her cheeks, squishing them plump and pushing her lips into a wavy line; tiny water droplets and white foam splash inside the dome. Buddy's big round head peeks above and behind the dome, cyan eyes curved into happy ^ ^ arcs on the black screen, two cream hands with orange joints gripping the dome rim from both sides. Background of forest-green bedroom, warm lamp, arched windows and golden morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "正面大特写，固定机位，无切镜。0–0.8秒：透明拱形罩“啵”地扣住米娅整张脸，她的脸贴在罩内，两只薄荷绿白色滚刷从左右高点压住脸颊并高速旋转，脸颊被挤得上下鼓动、嘴唇被挤到变形，水珠和细腻白泡沫在罩内飞溅；0.8–1.5秒：滚刷减速停下、向两侧收回，透明罩伴随一声轻吸从她脸上抬起移出画外；1.5–1.9秒：罩子完全离开，露出米娅洁净透亮、挂着细小水珠的脸，她闭着眼，香气般呼出一口气；1.9–2.333秒：她嘴角弯起满足又惬意的微笑，睫毛微颤，蓬松卷发柔柔弹开，脸上一圈柔亮高光，暖金晨光落在皮肤上。",
+        "en": "Frontal extreme close-up, locked-off camera, no cuts. 0-0.8s: a clear rounded dome pops over Mia's whole face with a soft suction 'pock'; inside, two mint-green-and-white rollers press into both cheeks from above and spin fast, squishing her cheeks up and down and pushing her lips out of shape while droplets and fine white foam splash around; 0.8-1.5s: the rollers slow and retract, and the dome lifts off her face with a soft suction pop and exits frame; 1.5-1.9s: fully revealed, Mia's clean luminous face is beaded with tiny water droplets, eyes closed, and she exhales a contented breath; 1.9-2.333s: a blissful smile curves her lips, her lashes flutter, her voluminous curls bounce softly, a dewy highlight glows on her skin in the warm golden light."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "罩子扣下时的“啵”声、两只滚刷高速旋转的电机“嗡嗡”与泡沫搅拌声、米娅被挤脸时含糊的“唔——”；罩子抬起时的轻吸气声，随即一声晶莹的铃音表示脸洗好了；配乐变轻盈闪亮。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S06_first.jpg",
+          "frames/S06_mid.jpg",
+          "frames/S06_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "透明罩扣在米娅整张脸上，罩内两只薄荷绿/白色滚刷压住她双颊，脸被挤变形。",
+          "小布在罩子后上方露出头，双手扶罩，眼睛弯成开心月牙。",
+          "罩子与滚刷撤离后，米娅露出闭眼微笑的洁净脸庞，脸颊有细水珠。"
+        ],
+        "uncertainties": [
+          "罩内刷头确切数量（可见左右各一）与转速；小布眼睛图案是屏幕显示还是灯光效果。"
+        ]
+      },
+      "muse": {
+        "logline": "透明罩扣住脸，两只旋转滚刷把米娅的脸颊挤成团，洗完后露出一张发光般的洁净笑脸。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 背景虚化：左上暖色褶皱台灯，右上拱形格子窗透进金橙晨光，墨绿墙板；画面正中是米娅与透明洁面罩。",
+        "beats": [
+          "0–0.8秒：透明罩扣住米娅全脸，薄荷绿滚刷左右压住脸颊高速旋转，水珠与白泡沫飞溅，脸颊变形。",
+          "0.8–1.5秒：滚刷减速收回，罩子轻吸一声抬离出画。",
+          "1.5–1.9秒：露出带水珠的洁净面庞，闭眼呼出一口气。",
+          "1.9–2.333秒：她露出惬意微笑，卷发轻弹，皮肤透亮。"
+        ],
+        "camera": "正面大特写，固定机位；全镜一镜到底，罩子与脸占据画面中心。",
+        "sound": "罩子扣下时的“啵”声、两只滚刷高速旋转的电机“嗡嗡”与泡沫搅拌声、米娅被挤脸时含糊的“唔——”；罩子抬起时的轻吸气声，随即一声晶莹的铃音表示脸洗好了；配乐变轻盈闪亮。",
+        "restrictions": "脸被挤成夸张卡通形状但五官始终是同一人；滚刷只压脸颊、不遮住整张脸；罩子撤离后头发由湿皱恢复为蓬松卷发；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "透明洁面罩与米娅脸": "x=8–82%，y=12–90%",
+        "小布头部": "x=62–96%，y=2–40%",
+        "背景暖色台灯": "x=2–24%，y=2–28%"
+      }
+    },
+    {
+      "id": "S07",
+      "start": 13.0,
+      "end": 15.6,
+      "dur": 2.6,
+      "title": "边打哈欠边被化妆",
+      "mode": "i2v",
+      "first_frame": "frames/S07_first.jpg",
+      "image_prompt": {
+        "zh": "平视近景。米娅（深棕蓬松卷发披散、没戴眼镜、米白细橙边条纹睡衣）仰靠在奶油色枕头上，闭着眼、嘴唇微张，脸上还带着刚洗过的水润光泽；小布在画面右侧俯身靠近：大圆头、黑面屏青色竖条眼，一只手的两根白手指捏着一支红柄睫毛夹，正夹向米娅的右眼睫毛，另一只手扶着她的下巴。背景是墨绿雕花木柜、拱形格子窗、暖色台灯和窗外金橙晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level close-up. Mia (loose voluminous dark-brown curls, no glasses, cream pajamas with thin orange piping) reclines on a cream pillow, eyes closed, lips slightly parted, her face still dewy from washing; Buddy leans in from frame right: big round head, black face screen with cyan bar eyes, one hand holding a red-handled eyelash curler with two cream fingers and bringing it to Mia's right lashes, the other hand steadying her chin. Behind them: forest-green carved cabinet, tall arched grid windows, warm lamp and golden-orange morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视近景，固定机位。0–0.75秒：小布捏着红柄睫毛夹，小心地夹住米娅右眼睫毛，轻轻一按再松开，米娅闭着眼配合地抬了抬下巴；0.75–1.55秒：她突然张大嘴打了一个大大的哈欠——眼睛挤成缝、舌头微露、肩膀一缩，小布顺势换了一只小刷子，在她脸颊上扫上两团橘粉色腮红；1.55–2.05秒：米娅合上嘴砸了砸舌，脸颊已经红扑扑、嘴唇上了透亮的珊瑚橘色；2.05–2.6秒：小布又用一只小手托起她的下巴左右端详，满意地眨眨眼，米娅懒洋洋地闭眼微笑。",
+        "en": "Eye-level close-up, locked-off camera. 0-0.75s: Buddy carefully clamps the red-handled eyelash curler onto Mia's right lashes and presses once, she lifts her chin cooperatively with eyes closed; 0.75-1.55s: she suddenly lets out a huge yawn, eyes scrunching shut, tongue briefly visible, shoulders curling, while Buddy smoothly switches to a small brush and sweeps two patches of peachy-pink blush onto her cheeks; 1.55-2.05s: Mia closes her mouth and smacks her lips, cheeks now rosy and lips glossy coral-orange; 2.05-2.6s: Buddy tilts her chin up with one little hand, inspects her face left and right, blinks contentedly, and Mia smiles lazily with her eyes closed."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "红色睫毛夹的轻“咔”声、小刷子扫过脸颊的柔和沙沙声；约 13.8–14.1 秒米娅一声长长的哈欠“哈啊——”；配乐俏皮轻快。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S07_first.jpg",
+          "frames/S07_mid.jpg",
+          "frames/S07_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "小布在画面右侧，用红柄睫毛夹靠近米娅右眼，另一只手扶住她的下巴。",
+          "中段米娅张大嘴打了一个明显的大哈欠。",
+          "后段她闭着嘴、双颊红润、嘴唇带珊瑚橘色；小布仍用小刷子/手在她脸侧化妆。"
+        ],
+        "uncertainties": [
+          "具体工具（睫毛夹、腮红刷/粉扑、唇彩）依据外形推断；哈欠发声的准确内容是拟声；米娅是否说了话不可辨。"
+        ]
+      },
+      "muse": {
+        "logline": "米娅闭着眼任小布夹睫毛、扫腮红，中途忍不住打了一个大哈欠，妆却越化越精致。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 米娅仰靠在奶油色枕头上，画面左上角可见暖色台灯和墨绿墙面，右后方是拱形格子窗与金橙色晨光，背景浅景深柔焦。",
+        "beats": [
+          "0–0.75秒：小布用红柄睫毛夹夹住米娅右眼睫毛，轻夹一下。",
+          "0.75–1.55秒：米娅突然大张着嘴打哈欠，小布换小刷子在她两颊扫上橘粉腮红。",
+          "1.55–2.05秒：她合嘴砸舌，脸颊红扑扑、嘴唇珊瑚橘色。",
+          "2.05–2.6秒：小布托起她下巴端详并满意眨眼，米娅闭眼懒笑。"
+        ],
+        "camera": "平视近景，固定机位；米娅半躺在左侧，小布在右侧俯身，全程不切镜。",
+        "sound": "红色睫毛夹的轻“咔”声、小刷子扫过脸颊的柔和沙沙声；约 13.8–14.1 秒米娅一声长长的哈欠“哈啊——”；配乐俏皮轻快。",
+        "restrictions": "米娅头发保持披散乱卷、不戴眼镜；哈欠时嘴部夸张但不扭曲五官；小布机械手指数量稳定；腮红与唇色只做轻微渐显，不出现整脸换色；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=12–64%，y=18–94%",
+        "小布头部": "x=58–96%，y=8–52%",
+        "睫毛夹/刷子入画区": "x=40–80%，y=10–56%"
+      }
+    },
+    {
+      "id": "S08",
+      "start": 15.6,
+      "end": 17.2,
+      "dur": 1.6,
+      "title": "丸子头与眼镜",
+      "mode": "i2v",
+      "first_frame": "frames/S08_first.jpg",
+      "image_prompt": {
+        "zh": "平视中近景。米娅（没戴眼镜、深棕蓬松长卷发披散、米白细橙边条纹睡衣）靠坐在奶油色软包床头前，背后垫着蓬松的奶油色大枕头，眼睛轻闭、表情恬静；两条奶油白细长机械臂从她脑后两侧伸出，轻轻托起她两鬓的卷发；小布在她右后方（画面右侧），圆脑袋、黑面屏青色竖条眼、橙色圆片，正专注地看着她的头发。背景是墨绿墙板、雕花木柜、拱形格子窗和暖金晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium close-up. Mia (no glasses, loose voluminous dark-brown curls, cream pajamas with thin orange piping) sits reclined against a cream upholstered headboard with a big fluffy cream pillow behind her, eyes gently closed, serene; two slender cream-white mechanical arms reach from behind her head and lift the curls at both temples; Buddy is behind her at frame right with a round head, black face screen, cyan bar eyes and orange ear discs, watching her hair intently. Background of forest-green wall panels, carved cabinet, arched grid windows and golden morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中近景，固定机位。0–0.5秒：小布两条机械臂从米娅脑后轻轻一托，把她的长卷发全部向上聚拢，发丝像有生命一样向上飘起；0.5–1.05秒：它双手快速绕着她的头顶一转，蓬松卷发瞬间盘成一个高高的丸子头，橙色发圈“啪”地套住发髻，脸侧留下几缕卷曲碎发；1.05–1.6秒：小布用两根手指捏着一副琥珀色圆框眼镜，从画面右侧稳稳架到米娅鼻梁上，轻轻一推扶正；米娅全程闭眼，嘴角浮起一点“变好看了”的满意微笑。",
+        "en": "Eye-level medium close-up, locked-off camera. 0-0.5s: two of Buddy's mechanical arms gently scoop up Mia's long curls from behind her head and all her hair lifts upward as if alive; 0.5-1.05s: its hands twist once around the crown and the voluminous curls coil into a high messy bun, an orange scrunchie snapping around it, leaving loose curls framing her face; 1.05-1.6s: Buddy holds a pair of amber round glasses in two fingers and sets them neatly onto Mia's nose from frame right, nudging them straight; her eyes stay closed throughout and a little satisfied smile appears."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "头发被拢起时轻柔的“呼——”气流声、发圈“啪”地弹一下、眼镜架到鼻梁上的极轻“嗒”声；小布一声满足的电子“叮”；俏皮轻快的配乐。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S08_first.jpg",
+          "frames/S08_mid.jpg",
+          "frames/S08_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场米娅靠坐在奶油色枕前，深棕长卷发披散、没戴眼镜、闭眼。",
+          "两条白色机械臂从她脑后把头发向上托起并旋转盘成高丸子头，出现橙色发圈。",
+          "结尾小布把一副琥珀色圆框眼镜架到她鼻梁上，发髻与碎发成型，米娅仍闭眼。"
+        ],
+        "uncertainties": [
+          "盘发过程是卡通式瞬间造型，无法确认具体工具；小布手臂的精确数量部分重叠。"
+        ]
+      },
+      "muse": {
+        "logline": "小布把米娅的披肩卷发瞬间盘成高丸子头，套上橙发圈，再为她戴上琥珀色圆框眼镜。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 画面下方是奶油色枕头与床头，米娅靠坐其中；小布在她右后方；右后方拱形格子窗与暖灯提供柔和金色轮廓光。",
+        "beats": [
+          "0–0.5秒：两条机械臂从脑后托起米娅的长卷发，发丝向上飘。",
+          "0.5–1.05秒：双手在头顶一转，卷发盘成高丸子头，橙色发圈套住发髻，脸侧留碎发。",
+          "1.05–1.6秒：小布把琥珀色圆框眼镜架到米娅鼻梁上推正，她闭眼满意微笑。"
+        ],
+        "camera": "平视中近景，固定机位；米娅居中偏左，小布在右后方，全程不切镜。",
+        "sound": "头发被拢起时轻柔的“呼——”气流声、发圈“啪”地弹一下、眼镜架到鼻梁上的极轻“嗒”声；小布一声满足的电子“叮”；俏皮轻快的配乐。",
+        "restrictions": "米娅保持闭眼与同一张脸；头发从披散到高丸子头是连续弹性变形，不能突然跳帧换头；眼镜是琥珀色圆框、最后稳稳架在鼻梁；小布机械臂不穿模；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=18–58%，y=16–82%",
+        "发髻最终位置": "x=32–63%，y=0–34%",
+        "小布头部": "x=62–98%，y=6–48%",
+        "眼镜入画区": "x=44–78%，y=34–58%（约 1.05 秒后）"
+      }
+    },
+    {
+      "id": "S09",
+      "start": 17.2,
+      "end": 18.333,
+      "dur": 1.133,
+      "title": "闪电换装·上：睡衣阶段与布料擦镜",
+      "mode": "i2v",
+      "first_frame": "frames/S09_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景。米娅已经梳好带橙色发圈的高丸子头、戴着琥珀色圆框眼镜，但身上还穿着米白细橙边条纹睡衣，仰躺在奶油色床沿，头枕在枕头上，闭着眼、一只手被小布拉起；小布站在床边靠近她右侧，圆头黑面屏青色竖条眼、橙色轮毂，两条机械臂抓着她的手腕，另外两条机械臂刚伸向她的腿弯，像准备给大号洋娃娃换衣服。背景是墨绿墙板、拱形格子窗、雕花木柜、暖灯与奶油色床品，金色晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium shot. Mia already has her high bun with the orange scrunchie and amber round glasses on, but still wears her cream pajamas with thin orange piping, lying back on the edge of the cream bed, head on a pillow, eyes closed, one hand held up by Buddy; Buddy stands by the bed at her right side, round head, black face screen with cyan bar eyes, orange wheel hubs, two mechanical arms holding her wrist while two more reach under her knees, as if dressing a large doll. Background of forest-green walls, arched grid windows, carved cabinet, warm lamp and cream bedding, golden morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中景，固定机位，快节奏一镜到底。0–0.5秒：小布把软绵绵的米娅从床上稍微拉起，她像布娃娃一样垂着手臂、闭眼配合；0.5–0.86秒：小布其余机械臂轻轻托起她的双腿，把她整个人水平举离床面，她仍穿着条纹睡衣，卷发散在枕头上、嘴角带一点困倦的笑；0.86–1.133秒：一大片青绿色绗缝外套布料突然从画面右侧横向扫过镜头，瞬间占满整个画面，像一次快速的擦镜转场。",
+        "en": "Eye-level medium shot, locked-off camera, fast continuous take. 0-0.5s: Buddy lifts the floppy Mia slightly up from the bed, her arms dangling and eyes closed; 0.5-0.86s: Buddy's other arms gently scoop up her legs and lift her whole body horizontally above the bed, still in her striped pajamas, curls spread on the pillow, a sleepy little smile on her face; 0.86-1.133s: a large sheet of teal quilted jacket fabric suddenly sweeps in from frame right and wipes across the lens, filling the whole frame like a fast wipe transition."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "布料被拉起的窸窣声、小布机械臂托举的轻伺服声、米娅半梦半醒的软软“嗯——”；在 0.86–1.133 秒叠加一声响亮的布料“唰——”；俏皮配乐在此加速、戛然而止准备切到下一段。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S09_first.jpg",
+          "frames/S09_mid.jpg",
+          "frames/S09_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场米娅穿米白条纹睡衣、戴眼镜、梳高丸子头，躺在奶油色床沿，小布抓住她的手腕。",
+          "中段小布托起她的腿，把她整个人水平抬离床面，她仍穿睡衣，闭眼。",
+          "约 18.07–18.33 秒，一大片青绿色绗缝外套布料从右向左扫过镜头并占满画面，形成擦镜转场。"
+        ],
+        "uncertainties": [
+          "换装本身并不发生在这一镜的可见动作里：睡衣阶段到 18.07 秒，随后被青绿色布料遮挡；真正的通勤装是在下一镜（S10，约 18.47 秒后）才露出。",
+          "抬起过程是否为机械臂托举还是摇臂带动不可区分；布料是被人甩起还是自然飘过无法确认。"
+        ]
+      },
+      "muse": {
+        "logline": "小布托起还穿着睡衣的米娅，刚把她整个人水平抬起来，一大片青绿色外套布料突然从右侧扫过镜头，直接擦成下一套造型。",
+        "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 米娅躺靠在床沿，床在画面下方；小布在她右侧俯身；背景为墨绿墙板、雕花木柜、拱形格子窗与金色晨光。",
+        "beats": [
+          "0–0.5秒：小布抓住米娅手腕把她稍微拉起，她像布娃娃一样垂着手臂、闭眼。",
+          "0.5–0.86秒：小布其余机械臂托起她的腿，将她整个人水平抬离床面，仍穿条纹睡衣。",
+          "0.86–1.133秒：青绿色绗缝外套布料从右侧横扫镜头，占满画面，形成擦镜转场。"
+        ],
+        "camera": "平视中景，固定机位；身体始终横向留在画面内，末段被青绿色布料完全遮挡。",
+        "sound": "布料被拉起的窸窣声、小布机械臂托举的轻伺服声、米娅半梦半醒的软软“嗯——”；在 0.86–1.133 秒叠加一声响亮的布料“唰——”；俏皮配乐在此加速、戛然而止准备切到下一段。",
+        "restrictions": "本镜内米娅必须始终穿米白条纹睡衣、不可提前变成羽绒服；青绿色布料只在最后 0.27 秒扫入并完全遮住镜头；小布机械臂不穿模；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅上半身": "x=4–58%，y=28–88%",
+        "小布": "x=52–94%，y=20–92%",
+        "青绿色布料擦镜区": "x=0–100%，y=0–100%（约 0.86 秒后从右向左扫过）"
+      }
+    },
+    {
+      "id": "S10",
+      "start": 18.333,
+      "end": 20.3,
+      "dur": 1.967,
+      "title": "闪电换装·下：球鞋就位",
+      "mode": "i2v",
+      "first_frame": "frames/S10_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景。米娅已经换上完整的通勤造型——米白罗纹高领、青绿色短款绗缝羽绒服、橙棕色斜挎包斜过胸前、深炭灰阔腿牛仔裤、奶油色带橙条中筒袜，高丸子头带橙色发圈、戴琥珀色圆框眼镜——仰躺在奶油色床沿，闭着眼、嘴角带笑；小布站在她右侧，圆头黑面屏青色竖条眼，两只机械手托着她抬起的小腿，一双奶油白配橙色的复古运动鞋正要往她脚上套。背景是墨绿墙板、拱形格子窗、雕花木柜、暖灯与奶油色床品，金色晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium shot. Mia is now fully dressed in her commute outfit—cream ribbed turtleneck, teal cropped quilted puffer jacket, orange-brown crossbody bag across her chest, charcoal wide-leg jeans, cream socks with orange stripes, messy high bun with orange scrunchie, amber round glasses—lying back on the edge of the cream bed, eyes closed and smiling; Buddy stands at her right side with round head and cyan bar eyes, two mechanical hands supporting her raised calves while a pair of cream-and-orange retro sneakers is about to slide onto her feet. Forest-green walls, arched grid windows, carved cabinet, warm lamp and cream bedding behind, golden morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中景，固定机位，节奏轻快。0–0.45秒：小布托着米娅抬起的小腿，两只手一前一后把奶油白橙拼色复古运动鞋套到她穿着橙条袜的脚上，鞋跟轻轻一压就位；0.45–1.15秒：小布的手指在鞋面上快速翻飞，把两只鞋的鞋带“嗖嗖”交叉拉紧、系成整齐的蝴蝶结，动作带一点运动模糊；1.15–1.6秒：小布托着她的脚踝把双腿轻轻放低，两只穿好鞋的脚并拢斜搭在床沿与床面上，橙色鞋头朝外，整齐又醒目；1.6–1.967秒：小布直起身，屏幕青色眼睛满足地眯了眯，米娅全程仰躺闭眼、嘴角含笑，只把脚尖轻轻动了动。",
+        "en": "Eye-level medium shot, locked-off camera, brisk rhythm. 0-0.45s: Buddy cradles Mia's raised calves and slides the cream-and-orange retro sneakers onto her orange-striped socks one after the other, pressing each heel into place; 0.45-1.15s: Buddy's fingers fly over the shoes, pulling both laces tight with a zip and tying neat bows, hands a little motion-blurred; 1.15-1.6s: Buddy lowers her ankles so both sneakered feet rest side by side at the edge of the bed, orange toes pointing outward, crisp and neat; 1.6-1.967s: Buddy straightens up, its cyan eyes squinting with satisfaction, while Mia lies back with eyes closed and a small smile, only wiggling her toes once."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "开场半秒带一点布料擦过镜头的余音；运动鞋套上脚时柔软鞋帮的“噗”声、鞋带被快速抽紧的“嗖嗖”声与打结的轻响；小布一声满足的电子“叮”；俏皮配乐继续轻快推进。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S10_first.jpg",
+          "frames/S10_mid.jpg",
+          "frames/S10_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "从约 18.47 秒起画面清晰可见米娅已换好通勤造型：米白高领、青绿羽绒服、橙色斜挎包、炭灰牛仔裤、奶油橙条袜，戴眼镜、高丸子头；小布托着她的腿。",
+          "小布给她套上奶油白橙拼色运动鞋，快速系好鞋带。",
+          "最后双腿放下，橙白运动鞋并拢斜搭在床面上，小布在鞋旁，米娅全程闭眼。"
+        ],
+        "uncertainties": [
+          "换装发生在上一镜末段（青绿色布料擦过镜头）与本镜开头之间，不是连续可见的逐件穿衣；本镜首帧选在 18.64 秒的干净画面。",
+          "鞋带从松开到系好只用不到一秒，带明显运动模糊，属于快进式卡通表现；袜子是先穿好还是同时出现无法完全区分。"
+        ]
+      },
+      "muse": {
+        "logline": "擦镜之后米娅已换上整套通勤装：小布托起她的双腿，把橙白复古运动鞋给她套上、快速系好鞋带，再把双脚并拢放回床沿。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 米娅躺靠在床沿，床在画面下方；小布在她右侧俯身；背景为墨绿墙板、雕花木柜、拱形格子窗与金色晨光。",
+        "beats": [
+          "0–0.45秒：小布托着米娅的小腿，把两只橙白拼色复古运动鞋分别套到她穿着橙条袜的脚上。",
+          "0.45–1.15秒：小布双手翻飞，把鞋带交叉抽紧并系成蝴蝶结，带运动模糊。",
+          "1.15–1.6秒：小布托住脚踝把双腿放低，两只穿好鞋的脚并拢斜搭在床沿。",
+          "1.6–1.967秒：小布满意地眯眼直起身，米娅闭眼含笑，脚尖轻动。"
+        ],
+        "camera": "平视中景，固定机位；人物全身尽量留在画面内，不切镜。",
+        "sound": "开场半秒带一点布料擦过镜头的余音；运动鞋套上脚时柔软鞋帮的“噗”声、鞋带被快速抽紧的“嗖嗖”声与打结的轻响；小布一声满足的电子“叮”；俏皮配乐继续轻快推进。",
+        "restrictions": "本镜开场米娅必须已经是通勤装：青绿羽绒服、橙色斜挎包、炭灰阔腿牛仔裤、奶油橙条袜、高丸子头与眼镜；不可退回睡衣；鞋子必须是奶油白配橙色复古运动鞋并最终整齐穿在双脚上；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅上半身（已穿通勤装）": "x=0–48%，y=26–92%",
+        "抬起的双腿与运动鞋": "x=22–88%，y=22–94%",
+        "小布": "x=44–96%，y=18–86%"
+      }
+    },
+    {
+      "id": "S11",
+      "start": 20.3,
+      "end": 22.333,
+      "dur": 2.033,
+      "title": "被掖回被窝，小布开心扭扭",
+      "mode": "i2v",
+      "first_frame": "frames/S11_first.jpg",
+      "image_prompt": {
+        "zh": "平视中近景。米娅穿着通勤造型——青绿色短款羽绒服、米白高领、橙色斜挎包横过胸前、深炭灰牛仔裤，高丸子头带橙色发圈、戴琥珀色圆框眼镜——侧躺回奶油色枕头里，闭着眼、嘴角带笑；橙白格纹毯盖到她的腰际；小布在她右侧靠近，圆头、黑面屏青色竖条眼，一只手正捏着橙色包带帮她理好。背景是墨绿墙板、雕花木柜、拱形格子窗和暖色晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium close-up. Mia in her full commute look—teal cropped puffer jacket, cream turtleneck, orange-brown crossbody bag across her chest, charcoal wide-leg jeans, messy high bun with orange scrunchie, amber round glasses—lies back on her side in a cream pillow, eyes closed and smiling; the orange gingham blanket is pulled up to her waist; Buddy sits close at frame right with round head and cyan bar eyes, one hand adjusting the orange bag strap for her. Forest-green walls, carved cabinet, arched grid windows and warm morning light behind. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中近景，固定机位，不切镜。0–0.6秒：米娅像被抽掉骨头一样往枕头上一倒，小布一只手扶住她的肩、另一只手轻快地把橙白格纹毯一直拉到她的下巴，橙棕色包带被顺手理正；0.6–1.25秒：米娅在被窝里满足地蹭了蹭枕头、闭眼微笑，脸颊被暖光映得红润；1.25–2.033秒：小布的屏幕眼睛“啵”地弯成两道开心的 ^ ^ 月牙，它在米娅枕边兴奋地左右扭动圆身体，两只小拳头在脸旁快速上下轻晃，像在跳一支无声的开心小舞；米娅安稳地闭眼躺着，晨光柔和。",
+        "en": "Eye-level medium close-up, locked-off camera, no cuts. 0-0.6s: Mia flops back into the pillow like a rag doll; Buddy steadies her shoulder with one hand while the other briskly pulls the orange gingham blanket all the way up to her chin and straightens the orange crossbody strap; 0.6-1.25s: Mia nuzzles into the pillow with a contented closed-eye smile, cheeks rosy in the warm light; 1.25-2.033s: Buddy's screen eyes pop into two happy ^ ^ arcs and it wiggles its round body excitedly beside her pillow, both little fists bobbing rapidly by its face in a silent happy dance while Mia rests peacefully."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "毯子抖开的柔软“哗”声、包带理顺的轻响、米娅满足的“嗯……”鼻音；小布兴奋的电子“哔哔、哔”和小轮子在地板上轻快的吱呀声；俏皮配乐。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S11_first.jpg",
+          "frames/S11_mid.jpg",
+          "frames/S11_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "米娅此时已穿青绿色羽绒服、米白高领、橙色斜挎包，戴琥珀色圆框眼镜、梳高丸子头，闭眼躺在枕头上微笑。",
+          "小布把橙白格纹毯拉到她的下巴并整理好橙色肩带。",
+          "结尾小布的屏幕眼睛变成 ^ ^ 月牙形，在枕边快速左右扭动、双拳在脸旁上下晃动；米娅仍闭眼躺着。"
+        ],
+        "uncertainties": [
+          "开场第一帧带运动模糊，米娅是「倒回枕头」还是本来就在枕上无法精确判断；小布兴奋动作是舞蹈还是单纯雀跃不可定义。"
+        ]
+      },
+      "muse": {
+        "logline": "穿好通勤装的米娅被小布重新掖回被窝，小布在枕边开心地弯起 ^ ^ 眼睛、挥着小拳头雀跃。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 米娅侧躺在画面左侧的奶油色枕头与床头处，橙白格纹毯盖到下巴；小布在画面右侧靠近她；墨绿墙板、暖灯和拱形窗作柔焦背景。",
+        "beats": [
+          "0–0.6秒：米娅倒回枕头，小布扶肩并把橙白格纹毯拉到她的下巴、理正橙色包带。",
+          "0.6–1.25秒：米娅在被窝里蹭枕头，闭眼满足微笑。",
+          "1.25–2.033秒：小布屏幕眼睛弯成 ^ ^ 月牙，在枕边左右扭动圆身体，双拳在脸旁快速轻晃。"
+        ],
+        "camera": "平视中近景，固定机位；米娅在左侧枕头上、小布在右侧靠前，全程不切镜。",
+        "sound": "毯子抖开的柔软“哗”声、包带理顺的轻响、米娅满足的“嗯……”鼻音；小布兴奋的电子“哔哔、哔”和小轮子在地板上轻快的吱呀声；俏皮配乐。",
+        "restrictions": "米娅服装/眼镜/丸子头必须与 S10 结尾一致；毯子只盖到下巴，不遮住脸；小布屏幕眼睛的 ^ ^ 图案清晰；小布动作是可爱雀跃，不出现额外的腿或人形手脚；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=2–46%，y=16–72%",
+        "盖到下巴的格纹毯": "x=0–58%，y=52–100%",
+        "小布": "x=54–96%，y=24–96%",
+        "小布屏幕眼睛": "x=64–86%，y=34–48%"
+      }
+    },
+    {
+      "id": "S12",
+      "start": 22.333,
+      "end": 25.0,
+      "dur": 2.667,
+      "title": "床变床车，出发",
+      "mode": "i2v",
+      "first_frame": "frames/S12_first.jpg",
+      "image_prompt": {
+        "zh": "固定机位卧室宽景。画面左侧是一张普通奶油色软包木床（此时还没有轮子和车头），米娅穿着通勤装、戴眼镜、盖着橙白格纹毯安安稳稳地睡在床上，只露出脸和丸子头；小布在床的右侧，圆头、黑面屏青色竖条眼、橙色轮毂，双手正抓住床沿，像准备发力推走整张床。背景是墨绿墙板、雕花木柜、两盏暖色台灯、拱形格子窗与窗外金橙晨光，木地板泛着光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Locked-off wide bedroom shot. On the left is still an ordinary cream-upholstered wooden bed with no wheels or car front; Mia, in her commute outfit and glasses with high bun, sleeps peacefully under the orange gingham blanket with only her face and bun showing. Buddy stands at the right side of the bed, round head, black face screen with cyan bar eyes, orange wheel hubs, both hands gripping the bed frame as if bracing to push the whole bed. Forest-green walls, carved cabinets, two warm lamps, arched grid windows with golden-orange morning city view and glowing wood floor. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "固定机位卧室宽景，一镜到底。0–0.75秒：小布双手抓住床沿一使劲，床的四条木腿“咔咔”缩回，四只橙色轮毂的厚实车轮弹出，奶油色床架向前鼓出变成圆润的复古车头，两只圆形暖白头灯“叮”地亮起；0.75–1.65秒：小布轻巧地跳进车头新出现的驾驶位，两只手搭上复古方向盘，橙色轮子在地板上轻轻空转半圈，米娅仍裹着格纹毯睡得一动不动，只随车身轻轻起伏；1.65–2.2秒：床车整体向画面右前方转了半圈，车头朝向镜头右侧，小布眼神认真，头灯变亮；2.2–2.667秒：一条橙色安全带从座位旁自动拉过格纹毯扣好，床车蓄势待发，轮子开始缓缓向前滚。",
+        "en": "Locked-off wide bedroom shot, one continuous take. 0-0.75s: Buddy grips the bed frame and strains; the four wooden legs click-retract, four chunky wheels with orange hubs pop out, the cream frame bulges forward into a rounded retro car nose and two round warm-white headlights switch on with a ding; 0.75-1.65s: Buddy hops neatly into the new driver's seat at the front and puts both hands on the vintage steering wheel, the orange wheels spinning half a turn on the wood floor while Mia sleeps motionless under the gingham blanket, rising and falling gently with the chassis; 1.65-2.2s: the bed-car pivots half a turn toward frame right, nose toward camera right, Buddy's eyes focused, headlights brightening; 2.2-2.667s: the car rocks forward, wheels starting to roll."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "木腿缩回的“咔咔”机械声、轮子弹出的“咚”、车头成形的金属“咔嗒”、头灯点亮的轻“叮”；小布兴奋的短促电子音；引擎低沉的“嗡——”启动；配乐转入轻快行车节奏。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S12_first.jpg",
+          "frames/S12_mid.jpg",
+          "frames/S12_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场是一张普通奶油色木腿床，米娅穿通勤装、戴眼镜、盖橙白格纹毯安睡在床上，小布在右侧抓住床沿。",
+          "床架变形成奶油白配橙色的复古床车：橙色轮毂车轮、圆形车头灯、前部驾驶位与小布的方向盘出现。",
+          "小布坐进驾驶位，米娅全程熟睡；结尾车身转向画面右前方，车轮开始滚动。"
+        ],
+        "uncertainties": [
+          "变身是卡通式瞬间机械变形，中间过渡帧细节不可逐项确认；米娅被褥下身体姿态无法看到。"
+        ]
+      },
+      "muse": {
+        "logline": "小布一发力，普通木床咔咔变形成带橙色轮子和圆头灯的复古床车；它跳进驾驶位，米娅裹着毯子照睡不误。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 床位于画面左侧，床尾朝右；大拱形格子窗与晨光城市在后方；地板有暖色反光与地毯边缘，小布在床右侧俯身。",
+        "beats": [
+          "0–0.75秒：小布抓住床沿，木腿缩回、四只橙色轮子弹出，床架鼓出成圆润车头，圆灯亮起。",
+          "0.75–1.65秒：小布跳进驾驶位握住方向盘，橙色轮子空转半圈，米娅裹着格纹毯熟睡。",
+          "1.65–2.2秒：床车整体朝画面右前方转半圈，车头灯变亮。",
+          "2.2–2.667秒：橙色带子拉过格纹毯扣好，车轮缓缓启动。"
+        ],
+        "camera": "固定机位卧室宽景；床在左侧、小布在右侧，变形后床车占画面中央，镜头不切。",
+        "sound": "木腿缩回的“咔咔”机械声、轮子弹出的“咚”、车头成形的金属“咔嗒”、头灯点亮的轻“叮”；小布兴奋的短促电子音；引擎低沉的“嗡——”启动；配乐转入轻快行车节奏。",
+        "restrictions": "米娅全程熟睡且只露头部，不醒、不换装；床→床车的变形是弹性卡通机械变形，轮子/头灯/驾驶位依次出现；小布始终同一外观；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "床/床车": "x=0–74%，y=30–96%",
+        "米娅头部": "x=8–28%，y=36–60%",
+        "小布（开始时）": "x=52–82%，y=34–92%",
+        "车头与头灯（成形后）": "x=40–88%，y=46–96%"
+      }
+    },
+    {
+      "id": "S13",
+      "start": 25.0,
+      "end": 27.967,
+      "dur": 2.967,
+      "title": "从卧室开上高架",
+      "mode": "i2v",
+      "first_frame": "frames/S13_first.jpg",
+      "image_prompt": {
+        "zh": "固定机位卧室宽景。此时床已变成奶油白橙配色的复古床车：小布坐在车前驾驶位握着方向盘，还没戴护目镜，黑色面屏青色竖条眼认真看向前方；米娅裹着橙白格纹毯、枕着米色枕头睡在车厢床上，高丸子头和眼镜只露出一点；车头正对着画面右前方一整排高大的落地格子门/窗，门窗大开，外面是金橙晨光中的城市高楼与一条盘旋的高架公路；卧室的墨绿墙板、木地板、绿植、暖灯和地毯清晰可见，晨光在木地板上投出长条金色光斑。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Locked-off wide bedroom shot. The bed has become the cream-and-orange retro bed-car: Buddy sits at the small front driver's seat holding the steering wheel, not yet wearing goggles, black face screen with cyan bar eyes looking ahead; Mia sleeps bundled in the orange gingham blanket on the bed with a beige pillow, only a hint of her high bun and glasses showing. The nose points toward a wall of tall French grid doors standing wide open at frame right, revealing sunlit city towers and a curving elevated road in golden morning haze; forest-green walls, wood floor, plants, warm lamps and rug remain visible, long golden sun patches across the floor. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "固定机位，镜头缓慢向前推进并略跟车。0–0.55秒：小布用两只手把一副黑色复古飞行员护目镜往脸上一扣，镜片后的青色眼睛变成酷酷的弯月形；0.55–1.45秒：它踩下踏板，床车沿着木地板向前滑行，橙色轮子压过金色阳光与地毯边缘，格纹毯的边角被带得轻轻飘起；1.45–2.25秒：米娅头后的米色软包床头板向上升起并向内弯成一道厚厚的防护头篷，把她的头和肩膀温柔地包住，她全程闭眼熟睡；2.25–2.967秒：床车沿一小段金属坡道滑出敞开的落地门窗，来到室外盘旋高架上；镜头从车尾后方看它驶向晨光中的城市与层叠弯道，小布稳稳握着方向盘。",
+        "en": "Locked-off camera with a slow forward push following the car. 0-0.55s: Buddy snaps a pair of black retro aviator goggles over its eyes, the cyan eyes behind the lenses curving coolly; 0.55-1.45s: it presses the pedal and the bed-car glides across the wood floor on its orange wheels, crossing golden sun patches and the rug edge while the gingham blanket corners flutter; 1.45-2.25s: behind Mia, the cream padded headboard rises and curls inward into a thick protective canopy, gently wrapping her head and shoulders while she sleeps on; 2.25-2.967s: the car rolls down a short metal ramp out through the open French doors onto an outdoor spiraling elevated road; from behind the car we see it drive toward the city and stacked bends in the morning sun while Buddy steers steadily."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "护目镜扣上的“啪嗒”声、车轮在木地板上滚动的“咕噜咕噜”、头篷充气/升起的柔软“嘭——”声、冲出门窗后的室外风噪与远处城市晨间底噪；引擎轻鸣；配乐由俏皮转为开阔的公路感。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S13_first.jpg",
+          "frames/S13_mid.jpg",
+          "frames/S13_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场床车已在卧室里，车头对着敞开的落地格子门窗，窗外就是晨光城市与盘旋高架；小布在驾驶位，初始未戴护目镜。",
+          "中途小布戴上黑色复古飞行员护目镜，床车从木地板驶向并穿过敞开的门窗/坡道。",
+          "米娅头后的米色软包床头板升起并弯成头篷包住她；她全程盖着格纹毯熟睡。",
+          "结尾从车尾后方看床车已经在室外盘旋高架上，前方是层叠弯道与城市日出。"
+        ],
+        "uncertainties": [
+          "卧室门窗如何与室外高架无缝衔接带有超现实卡通设定，坡道具体结构看不清；车是否真的发动引擎无法从画面确认，声音为合理设计。"
+        ]
+      },
+      "muse": {
+        "logline": "小布戴上飞行员护目镜，把床车从卧室地板直接开出落地窗；床头板升起成软包头篷，车外就是晨光中的盘旋高架。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 后半段切换为金橙晨光里的未来都市：开敞门窗位于卧室正前右方，窗外直接接一段金属小坡道和盘旋高架；门框与绿植在前景形成画框，木地板上的金色窗格影清晰。",
+        "beats": [
+          "0–0.55秒：小布把黑色飞行员护目镜扣到眼前。",
+          "0.55–1.45秒：床车驶过木地板和地毯，格纹毯角轻飘。",
+          "1.45–2.25秒：米色软包床头板升起卷成防护头篷，包住熟睡的米娅。",
+          "2.25–2.967秒：床车沿短坡道驶出敞开的落地门，镜头在车尾后方跟着它驶上晨光中的盘旋高架。"
+        ],
+        "camera": "固定机位起始，随后缓慢向前推并跟随车尾；后半段从室内越到室外，保持连续不切。",
+        "sound": "护目镜扣上的“啪嗒”声、车轮在木地板上滚动的“咕噜咕噜”、头篷充气/升起的柔软“嘭——”声、冲出门窗后的室外风噪与远处城市晨间底噪；引擎轻鸣；配乐由俏皮转为开阔的公路感。",
+        "restrictions": "小布护目镜在第 0–0.55 秒之间戴上并保持；米娅全程闭眼熟睡、不换装；米色头篷包裹她的头和肩但不遮住整张脸或使身体消失；室外城市与高架保持金橙晨光；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "床车与米娅": "x=18–62%，y=34–94%",
+        "小布驾驶位": "x=24–48%，y=28–62%",
+        "敞开的落地门窗": "x=40–100%，y=2–96%",
+        "头篷最终位置": "x=20–42%，y=18–58%（约 1.5 秒后）"
+      }
+    },
+    {
+      "id": "S14",
+      "start": 27.967,
+      "end": 30.967,
+      "dur": 3.0,
+      "title": "螺旋高架上的床车洪流",
+      "mode": "i2v",
+      "first_frame": "frames/S14_first.jpg",
+      "image_prompt": {
+        "zh": "高角度中远景，金橙色日出。画面左前方，小布戴着黑色飞行员护目镜驾驶奶油白床车，正沿一条弧形高架匝道向前行驶；米娅裹在橙白格纹毯里，米色头篷包着她的头，闭眼熟睡；周围高架的不同层上还有多辆同款床车，载着裹被熟睡的乘客，有的车头亮着暖灯。左侧是带阳台和藤蔓的公寓楼，右侧远处是玻璃摩天楼与东方明珠式塔楼组成的天际线，金橙晨雾笼罩城市，高架护栏投下暖光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "High-angle medium-wide shot at golden sunrise. In the left foreground Buddy, wearing black aviator goggles, drives the cream bed-car along a curving elevated ramp; Mia sleeps under the orange gingham blanket, the beige canopy wrapped around her head, eyes closed. On other levels of the interchange, more bed-cars carry blanket-wrapped sleeping passengers, some with warm headlights on. To the left are apartment buildings with balconies and trailing vines; to the right in the distance, glass skyscrapers and an Oriental-Pearl-style tower form the skyline in orange morning haze, warm light glinting off the guardrails. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "高角度中远景，镜头持续缓慢向后拉远并升高。0–1.0秒：小布的床车沿弧形高架向右上方行驶，经过另一辆载着熟睡乘客的粉色被子床车，车轮与护栏产生平滑的运动视差；1.0–2.1秒：镜头拉远升高，露出这栋公寓外立面上一圈又一圈像巨型螺旋楼梯一样盘绕的多层高架，每层都有床车在跑，熟睡的人们随车轻轻摇晃；2.1–3.0秒：镜头升到更高更远的俯瞰位，整座金秋城市、纵横街道与层叠螺旋高架尽收眼底，我们的床车只是车流中温暖的一点，远方的东方明珠式高塔在晨光中闪光；米娅始终安睡，小布平稳驾驶。",
+        "en": "High-angle shot continuously pulling back and rising. 0-1.0s: Buddy's bed-car curves up along the ramp to the upper right, passing another bed-car with a sleeper under a pink blanket, wheels and guardrail producing smooth parallax; 1.0-2.1s: the camera pulls back and rises to reveal the apartment building wrapped in tier after tier of spiral elevated roads like a giant corkscrew, every level carrying bed-cars whose sleeping passengers sway gently; 2.1-3.0s: the camera climbs to a high wide overview of the golden autumn city, its streets and stacked spirals, our bed-car a tiny warm speck in the flow while the Oriental-Pearl-style tower sparkles in the sunrise; Mia sleeps on, Buddy drives smoothly."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "开阔的城市清晨环境声、柔和的风声、许多床车车轮在匝道上滚动的低沉“嗡嗡”与偶尔的轻喇叭声；音乐变得舒展、带一点城市日出的恢宏感。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S14_first.jpg",
+          "frames/S14_mid.jpg",
+          "frames/S14_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场的床车行驶在弧形高架匝道上，小布戴黑色护目镜驾驶，米娅裹格纹毯戴头篷熟睡。",
+          "高架为多层螺旋盘绕，公寓外立面可见多层，层间都有床车与睡觉的乘客。",
+          "镜头不断拉远升高，结尾为俯瞰全景，可见上海感城市天际线、东方明珠式高塔与下方街道；此时我们的床车仍在高架上（很小）。"
+        ],
+        "uncertainties": [
+          "城市为艺术化虚构，不能确认对应真实地点；高层俯视时车辆与乘客数量无法精确计数；下方街道与高架的连接结构看不清。"
+        ]
+      },
+      "muse": {
+        "logline": "镜头拉高拉远：公寓外壁盘着一圈圈螺旋高架，满载睡觉乘客的床车如上班车流般盘旋而下，城市在晨光中铺开。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。 画面左侧为带阳台绿植的公寓楼，多层螺旋高架贴着公寓盘旋而下；右侧是城市主干道、秋色行道树与远处天际线，日出在画面右侧低空，整座城市笼罩在金橙薄雾里。",
+        "beats": [
+          "0–1.0秒：小布驾驶床车沿弧形高架右上行，超过一辆粉色被子床车。",
+          "1.0–2.1秒：镜头拉远升高，露出公寓外多层螺旋高架，每层都有床车与熟睡乘客。",
+          "2.1–3.0秒：升到高空俯瞰：金秋城市、层叠螺旋高架、街道与东方明珠式高塔尽收眼底，我们的床车继续向前。"
+        ],
+        "camera": "高角度中远景开始，持续缓慢向后上方拉远并升高，不切换为硬切。",
+        "sound": "开阔的城市清晨环境声、柔和的风声、许多床车车轮在匝道上滚动的低沉“嗡嗡”与偶尔的轻喇叭声；音乐变得舒展、带一点城市日出的恢宏感。",
+        "restrictions": "小布全程戴黑色护目镜驾驶；米娅的头篷和毯子保持米色/橙白格纹，始终闭眼熟睡；高架层数≥3 且每层有床车；俯视全景时城市与车辆不能融化或错乱；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "开场主床车": "x=12–58%，y=32–86%",
+        "开场公寓与螺旋匝道": "x=0–58%，y=0–82%",
+        "全景阶段螺旋高架群": "x=0–72%，y=8–92%",
+        "远处天际线与高塔": "x=48–96%，y=4–44%"
+      }
+    },
+    {
+      "id": "S15",
+      "start": 30.967,
+      "end": 34.1,
+      "dur": 3.133,
+      "title": "十字路口的床车早高峰",
+      "mode": "i2v",
+      "first_frame": "frames/S15_first.jpg",
+      "image_prompt": {
+        "zh": "平视街景中远景，金秋清晨。斑马线与十字路口挤满各式各样的床车：画面中央偏左是我们那辆奶油白床车，小布戴黑色护目镜驾驶，米娅盖着橙白格纹毯熟睡；左侧前景有一辆带小边斗的三轮床车，边斗里坐着一只戴皮革飞行帽和护目镜的巴哥犬；周围还有盖粉色被子的床车、双层床车、带布篷的复古车，乘客都在被窝里闭眼睡觉；街道两侧是高大的金叶行道树与欧式老建筑，远处玻璃高楼和东方明珠式塔楼隐在晨雾里，右上方一盏红色交通灯亮着。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level street medium-wide shot on a golden autumn morning. The crosswalk and intersection are packed with bed-vehicles: at center-left is our cream bed-car with Buddy driving in black aviator goggles and Mia asleep under the orange gingham blanket; in the left foreground, a small three-wheeled sidecar carries a pug wearing a leather aviator cap and goggles; around them are bed-cars under pink quilts, a bunk-bed vehicle, and a vintage canopy car, every passenger asleep under blankets. Tall golden-leaved street trees and old European-style facades line the road, glass towers and an Oriental-Pearl-style tower looming in morning haze, a red traffic light glowing at upper right. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视街景中远景，镜头开始固定，随后随车流轻微横移。0–0.85秒：小布的床车缓缓滑进斑马线上的车流，右侧红灯亮着；左边小边斗里的巴哥犬戴着飞行帽和护目镜，前爪搭在斗沿，好奇地左右张望；0.85–1.75秒：交通灯“叮”地跳成绿灯，整条街的床车同时起步——车轮吱呀、被子起伏、几辆车头灯闪亮，巴哥犬的小边斗也跟着一颠一颠向前；1.75–2.55秒：我们的床车平稳穿过路口，米娅被颠得轻轻晃了一下仍不醒，小布眼神专注地转了一下方向盘避开旁边一辆粉色被子床车；2.55–3.133秒：镜头跟着车流向右前方滑行，金叶行道树的光影在车身上掠过，满街都是裹着被子去上班的睡客，前方林荫大道通向晨光中的写字楼群。",
+        "en": "Eye-level street medium-wide shot, locked off at first then drifting slightly with traffic. 0-0.85s: Buddy's bed-car eases into the crosswalk queue while the traffic light stays red at upper right; in the left foreground, a pug in a leather aviator cap and goggles rides in a tiny sidecar, front paws on the rim, looking around curiously; 0.85-1.75s: the signal flips to green with a ding and the whole street of bed-cars starts moving at once—wheels squeak, quilts heave, headlights blink on, the pug's little sidecar bouncing forward; 1.75-2.55s: our bed-car rolls across the intersection, Mia rocks gently without waking, Buddy turns the wheel with focused eyes to pass a bed-car under a pink quilt; 2.55-3.133s: the camera drifts right-forward with the traffic flow, golden tree shadows sweeping across the car, the whole avenue full of blanket-wrapped sleepers heading toward the morning office towers."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "城市十字路口底噪、许多小车轮同时滚动的“嗡嗡”声、汽车轻喇叭与自行车铃；信号灯变绿时一声清脆的“叮”；巴哥犬一声短促的“汪”；引擎起步的低鸣；配乐轻快忙忙碌碌。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S15_first.jpg",
+          "frames/S15_mid.jpg",
+          "frames/S15_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "画面为拥挤的十字路口/斑马线，地上躺着/滚着多辆造型各异的床车，乘客都在盖被睡觉。",
+          "我们的床车在中间偏左：小布戴护目镜驾驶，米娅盖橙白格纹毯熟睡；左侧小边斗里有一只戴飞行帽和护目镜的巴哥犬。",
+          "右上角交通灯从红变绿，路口所有床车和边斗同时起步前行，镜头跟随车流行进。"
+        ],
+        "uncertainties": [
+          "巴哥犬的品种只能从外形判断（巴哥/法斗）；小边斗是靠自身动力还是被牵引不可确认；对街建筑为风格化混合，不能对应具体现实路口。"
+        ]
+      },
+      "muse": {
+        "logline": "早高峰的十字路口挤满载着睡客的床车；绿灯一亮车流涌动，连戴飞行帽的小巴哥都坐进边斗跟着颠簸出发。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。 街口有宽斑马线、欧式老建筑立面与成排金叶行道树，右上方悬着交通灯，左前景停着巴哥犬小边斗；远处玻璃塔楼与高塔在晨雾中排成天际线。",
+        "beats": [
+          "0–0.85秒：床车滑到斑马线前，红灯亮；左侧小边斗里的飞行帽巴哥犬好奇张望。",
+          "0.85–1.75秒：绿灯亮，整街床车同时起步，轮子和被子起伏，巴哥小边斗前冲。",
+          "1.75–2.55秒：我们的床车平稳穿过路口，米娅轻晃不醒，小布专注避让粉色被子床车。",
+          "2.55–3.133秒：镜头随车流右前滑行，金叶树影掠过，满街睡客驶向写字楼群。"
+        ],
+        "camera": "平视街景中远景；前段固定，后段随车流缓慢向右前方横移，不切镜。",
+        "sound": "城市十字路口底噪、许多小车轮同时滚动的“嗡嗡”声、汽车轻喇叭与自行车铃；信号灯变绿时一声清脆的“叮”；巴哥犬一声短促的“汪”；引擎起步的低鸣；配乐轻快忙忙碌碌。",
+        "restrictions": "主床车、小布护目镜造型、米娅橙白格纹毯与头篷在全镜保持一致；至少可见 4 辆其他床车；交通灯从红变绿；巴哥犬只在边斗里，不跳到路面；不生成字幕、车牌或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "主床车（含米娅与小布）": "x=24–64%，y=36–92%",
+        "巴哥犬小边斗": "x=4–28%，y=56–96%",
+        "红色/绿色交通灯": "x=82–96%，y=2–24%",
+        "金叶行道树与老建筑": "x=0–100%，y=0–46%"
+      }
+    },
+    {
+      "id": "S16",
+      "start": 34.1,
+      "end": 37.033,
+      "dur": 2.933,
+      "title": "疾驰中为她掖好被角",
+      "mode": "i2v",
+      "first_frame": "frames/S16_first.jpg",
+      "image_prompt": {
+        "zh": "侧面中景跟拍，金秋城市街道。奶油白橙配色的床车正快速向右行驶：小布戴黑色飞行员护目镜坐在车前驾驶位，两只白手稳稳握住方向盘，黑色面屏上是青蓝色眼睛；米娅穿青绿色羽绒服、戴琥珀色圆框眼镜、高丸子头带橙色发圈，侧躺在车厢床铺的奶油色枕头上熟睡，橙白格纹毯盖到肩膀；车外背景是拉出横向运动模糊的梧桐树、老建筑与晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Side-tracking medium shot on a golden autumn city street. The cream-and-orange bed-car speeds toward frame right: Buddy wears black aviator goggles at the small front driver's seat, both hands steady on the wheel, cyan eyes on its black screen; Mia, in teal puffer jacket, amber round glasses and a high bun with orange scrunchie, sleeps on her side on the cream pillow of the rear bed under the orange gingham blanket. Outside the car, plane trees, old facades and morning sun streak into horizontal motion blur. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "侧面跟拍中景，中段快速推近成近景；全程一镜到底，不硬切。0–0.9秒：镜头与床车并排同速向右移动，橙轮在湿润街道上飞转，米娅安睡在被窝里，小布戴护目镜专注驾驶，背景树影拉成流动的金色线条；0.9–1.75秒：镜头平滑而迅速地推向米娅的脸和上半身，背景虚化成暖色光斑，她的丸子头与脸侧卷发随车轻轻晃动，眼镜片上映着晨光；1.75–2.55秒：一条奶油白配橙色关节的细长机械臂从画面右侧伸入，手指轻轻捏住她肩头的格纹毯边缘，把毯子往上提了提、掖到下巴边；2.55–2.933秒：那只机械手在她肩头轻轻拍了两下，像在安抚她继续睡，米娅睫毛微动但始终没睁眼，被角被掖得严严实实。",
+        "en": "Side-tracking medium shot that pushes in swiftly to a close-up; one continuous take, no cuts. 0-0.9s: the camera travels right alongside the bed-car at the same speed, orange wheels spinning on the damp street, Mia asleep under the blanket, Buddy driving with goggles, golden tree shadows streaking past; 0.9-1.75s: the camera smoothly and briskly pushes in on Mia's face and upper body, the background melting into warm bokeh, her bun and loose curls swaying with the car, morning sun reflecting in her glasses; 1.75-2.55s: a slender cream-white mechanical arm with orange joints enters from frame right, its fingers lightly pinch the edge of the gingham blanket at her shoulder and tuck it up to her chin; 2.55-2.933s: the hand pats her shoulder twice gently, as if soothing her to keep sleeping; Mia's lashes twitch but her eyes never open, the blanket now snug around her."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "持续的城市街道风噪与车轮滚动声、床车小引擎的平稳嗡鸣、格纹毯被风吹动的轻拍声；机械臂伸出的细小伺服“咝——”和拍肩的柔软“啪、啪”；俏皮配乐变得温柔。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S16_first.jpg",
+          "frames/S16_mid.jpg",
+          "frames/S16_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场侧面跟拍：小布戴护目镜在床车前驾驶，米娅盖橙白格纹毯躺在后床熟睡，车在秋日城市街道快速行驶。",
+          "镜头随后推近到米娅脸部近景，没有硬切。",
+          "一条白色橙关节机械臂从右侧伸来，提起并掖好她肩头的毯子，随后轻拍肩头两下；米娅全程闭眼未醒。"
+        ],
+        "uncertainties": [
+          "镜头从侧面跟拍推近是连续运动还是包含极快的变焦无法严格区分（未见硬切）；拍肩与掖毯子的先后顺序为目视概括。"
+        ]
+      },
+      "muse": {
+        "logline": "床车在秋日街道疾驰，镜头推近安睡的米娅；一条机器臂伸来为她掖好被角，又轻轻拍了拍她的肩。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。 床车行驶在一条有金叶行道树与欧式老建筑的主干道上，背景强烈横向运动模糊；车侧面的奶油色车身、橙轮与格纹毯在暖金晨光中清晰。",
+        "beats": [
+          "0–0.9秒：侧面跟拍床车向右疾驰，小布戴护目镜驾驶，米娅安睡，背景金色树影流动。",
+          "0.9–1.75秒：镜头平滑推近米娅面部，卷发随车轻晃。",
+          "1.75–2.55秒：机械臂从右侧伸入，把格纹毯拉到并掖在她下巴边。",
+          "2.55–2.933秒：机械手轻拍她肩头两下，米娅睫毛微动但未睁眼。"
+        ],
+        "camera": "侧面同速跟拍中景 → 快速平滑推近至近景 → 稳在米娅面部，不切镜。",
+        "sound": "持续的城市街道风噪与车轮滚动声、床车小引擎的平稳嗡鸣、格纹毯被风吹动的轻拍声；机械臂伸出的细小伺服“咝——”和拍肩的柔软“啪、啪”；俏皮配乐变得温柔。",
+        "restrictions": "小布保持戴黑色护目镜驾驶；米娅保持熟睡、不睁眼、不抬头；机械臂动作轻柔、不得把毯子拉过她的鼻子或遮住整张脸；车外背景运动模糊但车身与人物清晰；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部（推近后）": "x=8–58%，y=18–86%",
+        "小布驾驶位": "x=34–58%，y=20–58%",
+        "床车车身": "x=6–86%，y=28–96%",
+        "机械臂入画区": "x=58–100%，y=44–78%（约 1.7 秒后）"
+      }
+    },
+    {
+      "id": "S17",
+      "start": 37.033,
+      "end": 40.0,
+      "dur": 2.967,
+      "title": "睡城通勤长龙",
+      "mode": "i2v",
+      "first_frame": "frames/S17_first.jpg",
+      "image_prompt": {
+        "zh": "平视街景中景，略长焦压缩。一条挤满床车的城市街道向画面纵深延伸，左右两侧列满各式床车：有盖粉被的、有带小遮阳篷的、有像双层床的，乘客们都窝在被窝里睡觉；画面中央正是我们的奶油白床车，小布戴黑色飞行员护目镜在前驾驶，头灯暖亮，米娅裹在橙白格纹毯里熟睡在车厢床上，米色软包头篷/靠背像两只大耳朵立在她脸庞两侧；远处是秋日金黄的梧桐树、老建筑和晨雾中的城市塔楼，逆光把整条街染成暖金色。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level street medium shot with slight telephoto compression. A city street packed with bed-vehicles recedes into depth; on both sides, bed-cars of all kinds—pink quilts, little awnings, a bunk-bed car—carry passengers asleep under their covers. In the center is our cream bed-car, Buddy driving in black aviator goggles with warm headlights on, Mia asleep in the orange gingham blanket on the rear bed, the beige padded canopy wings framing her face like two big ears; golden plane trees, old facades and the city towers in morning haze glow in backlight. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视街景中景，镜头缓慢前推并随主车轻微横移，不切镜。0–0.95秒：镜头沿着床车长龙中间的缝隙向前滑，左右两侧的睡客们随车轮轻轻起伏——有人打鼾、有人的被子角一飘一飘，我们的床车在中央驶近，小布戴护目镜握着方向盘，头灯在晨光里泛着暖白；0.95–1.8秒：镜头靠得更近，米娅在两只米色软包头篷之间睡得香甜，高丸子头靠着枕头，眼镜片亮亮的，格纹毯随车身一上一下；1.8–2.967秒：小布轻打方向盘，床车从镜头左侧斜着滑过，露出侧面的橙色车轮与车身线条；米娅嘴角鼓出一个很小的白色睡沫/鼾泡，随呼吸一胀一缩，仍闭着眼，小布从挡风玻璃后认真地看向前方，车队继续在金色晨雾中缓慢流动。",
+        "en": "Eye-level street medium shot, slow forward push drifting slightly with the lead car, no cuts. 0-0.95s: the camera glides down the gap between the long columns of bed-cars, the sleepers on both sides bobbing on their wheels—someone snores, blanket corners fluttering—as our bed-car approaches in the center with Buddy in goggles at the wheel and warm-white headlights; 0.95-1.8s: the camera moves closer, Mia sleeps peacefully between the two beige canopy wings, bun on the pillow, glasses glinting, the gingham blanket rising and falling with the car; 1.8-2.967s: Buddy turns the wheel lightly and the bed-car slides past camera-left, showing its orange wheels and flank; a tiny white sleepy bubble forms at the corner of Mia's mouth, swelling and shrinking with her breath, eyes still closed, while Buddy looks ahead through the windshield and the fleet keeps flowing in golden haze."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "薄雾清晨的城市底噪、许多床车小轮子滚动汇聚成的“沙沙嗡嗡”、此起彼伏的轻鼾声与偶尔的细小梦呓；远处轻喇叭和鸟鸣；配乐轻巧又带一点慵懒摇摆。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S17_first.jpg",
+          "frames/S17_mid.jpg",
+          "frames/S17_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "街道纵深方向排满各种床车，两侧车辆的乘客都盖着被子在睡觉。",
+          "画面中央是我们的奶油白床车：小布戴护目镜驾驶、头灯亮，米娅在米色软包头篷翼之间盖橙白格纹毯熟睡。",
+          "结尾床车斜向滑过镜头，米娅嘴角可见一小团白色睡沫/鼾泡，小布继续驾驶。"
+        ],
+        "uncertainties": [
+          "两侧车辆的具体数量与车型细节压缩在长焦里看不全；米娅嘴角白团是鼾泡、口水沫还是残留牙膏沫无法确定；她是否短暂睁眼不可确认。"
+        ]
+      },
+      "muse": {
+        "logline": "长焦压缩的早高峰街道上，两侧床车睡客如潮；主床车穿过金色晨雾，米娅在头篷翼之间安睡，嘴角鼓起小小的白色鼾泡。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。 主街道笔直伸向远方，两侧金叶行道树与欧式老楼排成暖色隧道，远处玻璃高楼和电视塔在薄雾中隐约可见；床车长龙占据整个街面。",
+        "beats": [
+          "0–0.95秒：镜头在床车长龙间前滑，两侧睡客随车起伏，主床车居中驶近，小布戴护目镜、头灯亮。",
+          "0.95–1.8秒：推近到米娅，她在米色头篷翼之间安睡，格纹毯随车轻起伏。",
+          "1.8–2.967秒：主床车斜向滑过镜头，橙色车轮可见，米娅嘴角鼓起小白色鼾泡，小布认真驾驶。"
+        ],
+        "camera": "平视街景中景，轻微长焦压缩；镜头缓慢前推后略横移，全程一镜到底。",
+        "sound": "薄雾清晨的城市底噪、许多床车小轮子滚动汇聚成的“沙沙嗡嗡”、此起彼伏的轻鼾声与偶尔的细小梦呓；远处轻喇叭和鸟鸣；配乐轻巧又带一点慵懒摇摆。",
+        "restrictions": "主床车与车上人物保持 S16 的造型；周围至少 8 辆不同床车与熟睡乘客，但背景人物不抢主视觉；小布始终戴护目镜驾驶；米娅不醒；鼾泡很小、不遮住嘴；不生成字幕、车牌文字或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "主床车": "x=28–68%，y=30–92%（开场较远，随后变大并左移）",
+        "米娅脸部": "x=34–58%，y=26–62%",
+        "两侧床车长龙": "x=0–30% 与 x=66–100%，y=16–96%",
+        "远处高塔与晨雾": "x=42–64%，y=0–36%"
+      }
+    },
+    {
+      "id": "S18",
+      "start": 40.0,
+      "end": 42.767,
+      "dur": 2.767,
+      "title": "被风掀起的被窝飞行",
+      "mode": "i2v",
+      "first_frame": "frames/S18_first.jpg",
+      "image_prompt": {
+        "zh": "侧面中景跟拍，速度感强烈。奶油白床车已变成低矮的敞篷床铺形态：车尾是一块圆角奶油色靠板，小布戴黑色护目镜伏在车前驾驶位握紧方向盘；米娅穿着青绿色羽绒服、高丸子头与眼镜，身体连枕头一起水平悬浮在床垫上方，像在飞一样；橙白格纹毯在她上方飘起；背景是横向拉丝的秋日街道、老建筑与金色树影，暖金晨光穿过运动模糊。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Side-tracking medium shot with strong sense of speed. The cream bed-car is now a low open sleeper: a rounded cream back panel at the tail, Buddy crouched over the small front steering wheel in black aviator goggles; Mia, in teal puffer jacket, high bun and glasses, floats horizontally just above the mattress with her pillow as if flying, the orange gingham blanket billowing in the air above her; behind them the autumn street, old facades and golden trees smear into horizontal motion blur in warm sunrise. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "侧面跟拍中景，与车同速；全镜一镜到底不切。0–0.75秒：床车突然加速，气流“呼”地把米娅连同枕头托离床垫，她的身体完全水平悬在车身上方，像一条平躺的飞行姿势，格纹毯被吹得在她上方高高鼓起；0.75–1.75秒：米娅四肢放松、双手贴在身侧，卷发与橙色包带向后飘，格纹毯在她头顶翻卷如一面橙白格子旗；小布压低身体、双手紧握方向盘，护目镜后的眼睛紧盯前方，车尾靠板与橙色车轮快速旋转，街道背景飞速后退；1.75–2.4秒：车速平稳下来，米娅和枕头轻轻落回床垫，格纹毯像降落伞一样缓缓盖回她身上；2.4–2.767秒：米娅闭着眼侧头蹭了蹭枕头，嘴角带笑，完全没被刚才的“飞行”惊醒，小布继续平稳驾驶。",
+        "en": "Side-tracking medium shot at the car's speed, continuous take. 0-0.75s: the bed-car surges forward and the airflow lifts Mia and her pillow off the mattress; she floats fully horizontal above the car like she's flying, the gingham blanket ballooning high overhead; 0.75-1.75s: Mia's limbs relax, hands by her sides, curls and orange bag strap streaming behind her, the blanket tumbling above her like an orange-and-white checkered flag; Buddy crouches low gripping the wheel, eyes fixed ahead behind goggles, the cream back panel and orange wheels spinning, street background rushing past; 1.75-2.4s: the ride smooths out and Mia and the pillow settle gently back onto the mattress as the blanket floats down over her like a parachute; 2.4-2.767s: eyes still closed, she nuzzles the pillow and smiles, never woken by the flight, while Buddy keeps driving smoothly."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "突然加速的引擎“轰——”与气流“呼——”的爆发声、格纹毯在风中“啪啪”甩动、小布轮子高速滚动；落回床垫时一声柔软的“扑通”，随后恢复平稳行驶声与风声；配乐在加速段上扬，落回时轻巧收住。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S18_first.jpg",
+          "frames/S18_mid.jpg",
+          "frames/S18_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "画面为侧面跟拍：床车以敞篷床铺形态高速行驶，小布戴护目镜压低身体握方向盘，车尾有奶油色靠板。",
+          "米娅和枕头在床垫上方水平悬浮，格纹毯在她上方飘起；之后她与枕头轻轻落回床垫，毯子盖回，她没醒。"
+        ],
+        "uncertainties": [
+          "悬浮高度与是否短暂离车完全靠画面估计；这是卡通夸张物理，不能按真实空气动力学理解；是否有短促惊呼不可辨。"
+        ]
+      },
+      "muse": {
+        "logline": "床车猛然加速，气流把米娅连枕头托到半空、把格纹毯吹成旗帜；她像在飞一样平躺，最后又被毯子温柔接回被窝。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "金秋清晨的上海感未来都市：金色银杏和梧桐、暖橙晨雾、玻璃摩天楼与东方明珠式电视塔剪影；层层盘旋的螺旋高架、挤满‘床车’与行人的十字路口、玻璃幕墙写字楼入口，所有景物都笼罩在柔和逆光里。 侧面视角的城市街道：老建筑、金叶行道树与晨光被拉成横向速度线，路面反着金光；车尾靠板、橙色车轮与格纹毯在清晰前景中。",
+        "beats": [
+          "0–0.75秒：床车猛加速，米娅连枕头被气流托起，水平悬在车身上方，格纹毯在头顶鼓起。",
+          "0.75–1.75秒：她四肢放松、卷发与包带后飘，毯子如旗帜翻滚；小布压低身体紧握方向盘。",
+          "1.75–2.4秒：车速回稳，米娅和枕头轻落回床垫，毯子如降落伞盖回。",
+          "2.4–2.767秒：她闭眼蹭枕头微笑，完全没醒，小布平稳驾驶。"
+        ],
+        "camera": "侧面与床车同速跟拍中景；镜头不切，保持人物与车在画面中央。",
+        "sound": "突然加速的引擎“轰——”与气流“呼——”的爆发声、格纹毯在风中“啪啪”甩动、小布轮子高速滚动；落回床垫时一声柔软的“扑通”，随后恢复平稳行驶声与风声；配乐在加速段上扬，落回时轻巧收住。",
+        "restrictions": "米娅保持平躺悬浮、四肢放松，不坐起不睁眼；格纹毯始终为橙白格子并在她上方；小布保持握方向盘姿势；不要出现其它车辆撞到米娅或人物飞出画外；不生成字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅（悬浮时）": "x=10–66%，y=12–58%",
+        "格纹毯（飘起时）": "x=16–76%，y=0–46%",
+        "小布驾驶位": "x=60–86%，y=28–76%",
+        "床车车身": "x=4–92%，y=48–96%"
+      }
+    },
+    {
+      "id": "S19",
+      "start": 42.767,
+      "end": 45.033,
+      "dur": 2.266,
+      "title": "抵达写字楼",
+      "mode": "i2v",
+      "first_frame": "frames/S19_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景，3/4 正面视角，金橙晨光。我们的奶油白床车缓缓驶向一栋现代玻璃写字楼入口：车前小布戴黑色护目镜握着方向盘，车头两只圆灯亮着；车厢床上米娅盖着橙白格纹毯、枕着奶油色枕头睡着，高丸子头与眼镜清楚可见。背景是高大的蓝灰玻璃幕墙、金色环形灯带、旋转门、暖光立柱和盆栽；穿风衣的上班族从广场上走过，秋日金叶行道树与远处电视塔在晨光里发亮。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level medium shot, three-quarter front view, golden morning sun. Our cream bed-car rolls slowly toward the entrance of a modern glass office tower: Buddy at the small front wheel in black aviator goggles, two round headlights lit; Mia sleeps on the rear bed under the orange gingham blanket on a cream pillow, high bun and glasses clearly visible. Behind them: tall blue-grey glass curtain wall, golden ring light strips, a revolving door, warm bollards and planters; office workers in coats cross the forecourt, golden street trees and a distant TV tower glow in the sunrise. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视 3/4 正面中景，镜头随车缓慢减速并轻微右移。0–0.7秒：床车稳稳滑到写字楼广场前，小布戴护目镜松了一点油门，车前圆灯在玻璃幕墙前映出暖光，米娅仍盖着格纹毯仰睡，车轮慢慢停止转动；0.7–1.45秒：车身轻轻一顿停稳，米娅被惯性带着微微抬起头，睫毛颤了颤，眼睛慢慢睁开，她撑着枕头想把上半身支起来，卷发从脸侧滑下；1.45–2.266秒：米娅坐起身，毯子滑到腰间，她仰头望向高耸的玻璃写字楼，嘴巴微微张开，一脸刚睡醒的惊讶与茫然；小布仍坐在驾驶位，却把大圆头转回来，青色眼睛温和地看向她，像在说到站了。",
+        "en": "Eye-level three-quarter front medium shot, camera eases right with the car as it slows. 0-0.7s: the bed-car glides up to the tower forecourt, Buddy eases off the pedal behind goggles, the round headlights glow against the glass facade, Mia still asleep under the gingham blanket, wheels slowing to a stop; 0.7-1.45s: the car settles with a gentle lurch and Mia's head lifts slightly, lashes fluttering, eyes slowly opening; she pushes against the pillow to raise herself, a curl sliding past her cheek; 1.45-2.266s: she sits up, the blanket falling to her waist, and gazes up at the towering glass office building, mouth opening a little in sleepy wonder; Buddy, still at the wheel, turns its big round head back to look at her gently, cyan eyes soft."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "车轮减速的轻响、小布轻轻点刹的“吱”声、车身停稳的一顿轻震；城市广场开阔的晨间底噪、行人脚步与旋转门轻转声；米娅刚醒的一声轻“唔”；配乐由行进转为温暖舒缓。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S19_first.jpg",
+          "frames/S19_mid.jpg",
+          "frames/S19_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "奶油白床车驶到现代玻璃写字楼入口前的广场；小布戴护目镜驾驶、圆头灯亮；米娅盖橙白格纹毯在车上睡着。",
+          "停稳后米娅睁眼、撑起上身、坐起并抬头望向高楼，表情刚睡醒而惊讶；小布回头看她。"
+        ],
+        "uncertainties": [
+          "米娅是否发出明确感叹词无法从转写确认，可能只是气声；写字楼为艺术化现代玻璃塔楼，不对应真实楼宇。"
+        ]
+      },
+      "muse": {
+        "logline": "床车停在写字楼前，米娅被刹车轻轻晃醒，坐起来仰望高耸的玻璃大楼，一脸刚睡醒的惊讶；小布回头温柔看她。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "现代玻璃幕墙写字楼入口广场：高大的蓝灰色玻璃塔楼、金色灯带与旋转门、入口两侧的暖光立柱和盆栽，前面是印着秋日树影的湿润石材地面；周围有穿风衣或西装的上班族走过，金叶行道树和远处的城市高塔浸在暖金晨光里。 玻璃幕墙与旋转门在画面后方占主导，广场石面上有秋树倒影；车停在画面中下部，头灯与玻璃反光形成暖色呼应。",
+        "beats": [
+          "0–0.7秒：床车滑到玻璃写字楼前，小布减速，圆灯映着幕墙，米娅仍睡，车轮渐停。",
+          "0.7–1.45秒：车停稳轻顿，米娅抬头睁眼，撑着枕头支起上身。",
+          "1.45–2.266秒：她坐起、毯子滑到腰际，仰头惊讶地望着高楼；小布回头温柔看她。"
+        ],
+        "camera": "平视 3/4 正面中景，镜头随车减速并轻微右移；不切镜。",
+        "sound": "车轮减速的轻响、小布轻轻点刹的“吱”声、车身停稳的一顿轻震；城市广场开阔的晨间底噪、行人脚步与旋转门轻转声；米娅刚醒的一声轻“唔”；配乐由行进转为温暖舒缓。",
+        "restrictions": "米娅从睡到坐起的过程自然连续，不突然换姿势；毯子滑到腰间但不消失；小布全程戴护目镜且最后回头；保持车与玻璃楼的比例；不生成公司名称、字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "床车与米娅": "x=6–72%，y=30–96%",
+        "小布驾驶位": "x=24–48%，y=26–68%",
+        "玻璃写字楼与旋转门": "x=28–100%，y=0–88%",
+        "晨光金叶树": "x=0–22%，y=0–62%"
+      }
+    },
+    {
+      "id": "S20",
+      "start": 45.033,
+      "end": 47.633,
+      "dur": 2.6,
+      "title": "“早上好，主人。该起床了。”",
+      "mode": "i2v",
+      "first_frame": "frames/S20_first.jpg",
+      "image_prompt": {
+        "zh": "平视近景，位于写字楼入口广场边。米娅穿青绿色羽绒服、米白高领、橙色斜挎包，高丸子头有些松散、戴琥珀色圆框眼镜，靠坐在床车的奶油色枕垫上，背对橙白格纹毯，正闭眼打盹；小布在画面右侧俯身靠近，圆头黑面屏青色竖条眼，一只橙色关节的手轻轻搭在米娅肩头，另一只手端着一只白色带盖外带咖啡杯递到她面前。背景是虚化的玻璃写字楼旋转门、暖光立柱、金叶行道树与来往的上班族，空气里都是金橙晨光。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level close-up at the edge of the office forecourt. Mia, in teal puffer jacket, cream turtleneck, orange crossbody bag, slightly loosened high bun and amber round glasses, reclines against the cream pillow of the bed-car with the orange gingham blanket behind her, dozing with eyes closed; Buddy leans in from frame right with its round head and cyan bar eyes, one orange-jointed hand resting gently on Mia's shoulder while the other holds out a white lidded takeaway coffee cup. Behind them in soft bokeh: the glass tower's revolving door, warm bollards, golden street trees and passing office workers in orange morning light. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视近景，固定机位，浅景深，米娅在左、小布在右。0–0.55秒：小布用一只手轻轻拍了拍米娅的肩，屏幕眼睛温柔地弯了一下，用软萌的电子童声说：“早上好，主人。”米娅眼皮动了动，缓缓睁眼；0.55–1.45秒：小布把咖啡杯往前递了递，接着说：“该起床了。”米娅打了个大大的哈欠，双手从毯子里伸出来，眼睛还半眯着；1.45–2.15秒：她的两只手一起捧住白色咖啡杯，小布轻轻松开手指，杯盖冒出一缕细细的热气；2.15–2.6秒：米娅低头闻了闻咖啡，抬起脸看向小布，眼睛亮起来，露出刚睡醒的甜笑，小布也开心地轻轻晃了晃脑袋。",
+        "en": "Eye-level close-up, locked-off camera, shallow depth of field, Mia on the left and Buddy on the right. 0-0.55s: Buddy gently pats Mia's shoulder with one hand, its screen eyes curving softly, and says in a cute synthesized childlike voice: 'Good morning, master.' Mia's eyelids flutter and she slowly opens her eyes; 0.55-1.45s: Buddy nudges the coffee cup closer and adds: 'Time to get up.' Mia lets out a big yawn, reaching both hands out from the blanket, eyes still half closed; 1.45-2.15s: her hands close around the white cup and Buddy gently lets go as a thin wisp of steam curls from the lid; 2.15-2.6s: Mia dips her nose to the cup, then looks up at Buddy, eyes brightening into a sleepy sweet smile while Buddy gives a happy little wiggle of its head."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "写字楼广场清晨环境声、远处行人脚步与城市低噪；小布软萌电子童声台词；咖啡杯盖被捧住的一声轻“咔”和热气“嘶”；米娅的哈欠声；温暖俏皮的配乐。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S20_first.jpg",
+          "frames/S20_mid.jpg",
+          "frames/S20_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "小布在画面右侧一手轻拍米娅肩头，一手递出白色带盖外带咖啡杯；米娅靠坐在床车枕垫上闭眼。",
+          "米娅睁眼、打哈欠、双手接过咖啡杯；小布温柔看着她。",
+          "中文语音转写为两句：“早上好，主人。”“该起床了。”时间段约 45.5–46.5s 与 46.5–47.3s。"
+        ],
+        "uncertainties": [
+          "小布配音的精确音色（软萌电子童声）为提示词设计，不是原声测量；说话人归属依剧情（只有小布在说话）判断；‘盖起床了’为转写笔误，按语义修正为‘该起床了’。"
+        ]
+      },
+      "muse": {
+        "logline": "到站后，小布一手轻拍米娅的肩、一手递上热咖啡，用软萌电子童声说：“早上好，主人。该起床了。”米娅打着哈欠接过咖啡，甜甜地笑了。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 小布（BUDDY）：奶油白色迷你服务机器人，身高约到成人膝盖上方；圆润大脑袋配一整块亮黑色面屏，屏幕上是两只青蓝色发光竖条眼睛（开心时可弯成 ^ ^ 月牙），头侧各有一个橙色圆形耳机状结构；白色圆筒小身躯、胸口一条青色短指示灯，橙色关节，底部是两只带橙色轮毂的厚实滚轮；背后暗藏可展开的 4–6 条细长白色机械臂，关节为橙色；驾驶时戴黑色复古飞行员护目镜。",
+        "setting": "现代玻璃幕墙写字楼入口广场：高大的蓝灰色玻璃塔楼、金色灯带与旋转门、入口两侧的暖光立柱和盆栽，前面是印着秋日树影的湿润石材地面；周围有穿风衣或西装的上班族走过，金叶行道树和远处的城市高塔浸在暖金晨光里。 背景在浅景深中虚化：中央偏右是旋转门与玻璃塔楼的竖向线条，左后方有暖光立柱、金叶树与行人剪影；近景光线是柔和暖金侧逆光。",
+        "beats": [
+          "0–0.55秒：小布轻拍米娅肩头，说“早上好，主人。”米娅缓缓睁眼。",
+          "0.55–1.45秒：小布递上咖啡杯，说“该起床了。”米娅打哈欠，双手伸出被窝。",
+          "1.45–2.15秒：米娅双手捧住杯子，小布松手，杯盖冒出热气。",
+          "2.15–2.6秒：米娅低头闻咖啡，抬头对小布甜甜一笑，小布开心地轻晃脑袋。"
+        ],
+        "camera": "平视近景，固定机位，浅景深；米娅在左侧、小布在右侧，全程不切镜。",
+        "sound": "小布软萌电子童声说：“早上好，主人。该起床了。”环境音：广场晨间底噪、远处行人、咖啡杯盖轻响与一丝热气声、米娅打哈欠。",
+        "restrictions": "小布只说话不张真实嘴（声音从面屏发出）；米娅的嘴型不强行对台词，只打哈欠、微笑；咖啡杯始终白色带盖、被米娅双手捧住；不出现字幕或文字；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅脸部": "x=6–52%，y=8–78%",
+        "小布头部": "x=52–92%，y=4–54%",
+        "咖啡杯交接区": "x=40–64%，y=44–78%",
+        "旋转门/背景": "x=28–100%，y=0–100%"
+      },
+      "dialogue": {
+        "speaker": "小布",
+        "text_zh": "早上好，主人。该起床了。",
+        "text_en": "Good morning, master. Time to get up.",
+        "start_rel": 0.45,
+        "end_rel": 2.25,
+        "voice": "软萌、清亮的电子童声；语速不急不缓，带一点撒娇式的温柔",
+        "lip_sync": false,
+        "lines": [
+          {
+            "start_rel": 0.48,
+            "end_rel": 1.42,
+            "text_zh": "早上好，主人。",
+            "text_en": "Good morning, master."
+          },
+          {
+            "start_rel": 1.46,
+            "end_rel": 2.25,
+            "text_zh": "该起床了。",
+            "text_en": "Time to get up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "S21",
+      "start": 47.633,
+      "end": 49.7,
+      "dur": 2.067,
+      "title": "从咖啡杯一路下摇到落地的球鞋",
+      "mode": "i2v",
+      "first_frame": "frames/S21_first.jpg",
+      "image_prompt": {
+        "zh": "近景，浅景深，暖金晨光。画面中心是米娅的双手：米白罗纹袖口从青绿色羽绒服袖子里露出来，两只手一起捧着一只白色带盖外带咖啡杯，放在深炭灰阔腿牛仔裤的膝上；橙棕色包带斜过胸腹，橙色小挎包贴在腰侧；画面右侧小布的一只奶油白配橙色关节的手正轻轻扶在杯盖边，像刚把杯子交稳。背景是虚化的玻璃写字楼幕墙、旋转门暖光、路过的风衣上班族与金叶秋树，晨光在杯盖上落下一小片亮斑；画面里看不到米娅的脸。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Close-up, shallow depth of field, warm golden morning light. In the center are Mia's hands: cream ribbed cuffs emerging from her teal puffer sleeves, both hands cradling a white lidded takeaway coffee cup on her lap in charcoal wide-leg jeans; the orange-brown bag strap runs diagonally across her torso with the orange bag at her hip; at frame right, one of Buddy's cream-white hands with orange joints rests lightly on the cup lid as if just handing it over. Behind them in soft bokeh: the glass office facade, the glowing revolving door, passing office workers in coats and golden autumn trees; a small morning highlight glints on the cup lid. Mia's face is not in frame. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "近景开始，镜头平滑向下摇并略后退，最后一镜到底跟到脚部。0–0.45秒：画面停留在米娅捧杯的双手与橙棕色包带，小布的手轻轻从杯边松开并向画外收回，杯盖飘着一缕几乎看不见的热气；0.45–1.15秒：镜头沿她的深灰阔腿裤向下摇，两条腿轻快地先后摆出车外，橙色短袜与奶油白橙拼色运动鞋在空中轻轻一晃，包带与羽绒服下摆随动作摆动；1.15–1.75秒：镜头继续下摇至低角度，第一只运动鞋“嗒”地落在浅灰色石板路面，膝盖微弯缓冲，另一只脚紧跟着落地，她稳稳站起，鞋带和小腿轻晃；1.75–2.067秒：镜头在低处跟着她的双脚向右前方移动——橙白运动鞋一步一步走出画面，床车的橙色前轮、奶油色车身下沿与小布的一只轮子在左侧渐渐退后。",
+        "en": "Starts as a close-up; the camera tilts smoothly down and pulls back slightly in one continuous take, ending low on her feet. 0-0.45s: hold on Mia's hands around the cup and the orange-brown bag strap; Buddy's hand gently lets go of the lid and withdraws off-frame, a barely visible wisp of steam rising from the cup; 0.45-1.15s: the camera tilts down along her charcoal wide-leg jeans as her legs swing playfully out of the car one after the other, orange-striped socks and cream-and-orange sneakers dangling for a moment, bag strap and puffer hem swaying; 1.15-1.75s: the camera keeps tilting to a low angle as the first sneaker taps onto the light-grey stone pavement, knee flexing to absorb the landing, the second foot landing right after as she stands up, laces and calves steadying; 1.75-2.067s: the low camera follows her sneakers stepping forward to frame right, the bed-car's orange front wheel, cream lower body and one of Buddy's wheels receding on the left."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "杯子被轻放与松手的细小声响、羽绒服与牛仔裤摩擦的“沙沙”、鞋底落在石板上的两声清晰“嗒、嗒”、小布轮子轻转的“咕噜”、广场上行人脚步与远处城市底噪；配乐轻巧连贯。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S21_first.jpg",
+          "frames/S21_mid.jpg",
+          "frames/S21_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场近景：米娅双手捧着白色带盖外带咖啡杯，小布一只手扶在杯盖边；看不见米娅的脸。",
+          "随后镜头下摇，露出炭灰阔腿裤、橙条袜与橙白拼色运动鞋；她的双腿摆出车外，双脚先后踏到石板地面。",
+          "结尾低角度跟随她的双脚向右走，左侧可见床车的橙色车轮与车身下沿。"
+        ],
+        "uncertainties": [
+          "从咖啡杯到脚部是一个连续下摇/拉远还是中间有隐藏切换，从帧差看无硬切但运动快；小布的手是否扶了她的腿不可确认。"
+        ]
+      },
+      "muse": {
+        "logline": "镜头从米娅捧着的咖啡杯一路下摇：双腿摆出车外，橙白球鞋轻巧落地，她站起身走向右前方的办公楼，小布的手与床车车轮在左侧安静退后。",
+        "character": "米娅（通勤造型，只露手与下半身）：米白罗纹高领/袖口、青绿色短款羽绒服下摆、橙棕色斜挎包与橙色包带、炭灰色阔腿牛仔裤、奶油色带橙条中筒袜、奶油白配橙色拼接复古运动鞋。小布（只露手与轮子）：奶油白机械手、橙色关节；奶油白车身配橙色轮毂的轮子。",
+        "setting": "现代玻璃幕墙写字楼入口广场：高大的蓝灰色玻璃塔楼、金色灯带与旋转门、入口两侧的暖光立柱和盆栽，前面是印着秋日树影的湿润石材地面；周围有穿风衣或西装的上班族走过，金叶行道树和远处的城市高塔浸在暖金晨光里。 背景高度虚化，金色玻璃反光与行人剪影形成暖色散景；地面是浅灰石板，带有秋树影与金色反光，床车橙色轮子与奶油色车身在画面左侧边缘。",
+        "beats": [
+          "0–0.45秒：特写米娅双手捧杯，小布的手从杯边松开收回，杯盖有极淡热气。",
+          "0.45–1.15秒：镜头下摇，她的双腿依次摆出车外，橙色短袜与橙白运动鞋轻轻悬空晃动。",
+          "1.15–1.75秒：第一只鞋“嗒”地落在石板路面，膝盖缓冲，另一只脚落地，她站起。",
+          "1.75–2.067秒：低角度镜头跟随橙白运动鞋向右走，左侧橙色车轮与车身渐渐退后。"
+        ],
+        "camera": "近景（手与咖啡杯）→ 平滑向下摇并略后退 → 低角度脚部跟拍；一镜到底不硬切。",
+        "sound": "杯子被轻放与松手的细小声响、羽绒服与牛仔裤摩擦的“沙沙”、鞋底落在石板上的两声清晰“嗒、嗒”、小布轮子轻转的“咕噜”、广场上行人脚步与远处城市底噪；配乐轻巧连贯。",
+        "restrictions": "全镜不出现米娅的脸；咖啡杯保持白色带盖、先被双手捧住，随后自然离开画面；双腿与鞋子的动作连续、左右脚清楚；床车橙色车轮不可消失；不出现字幕或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "米娅双手与咖啡杯": "x=26–64%，y=22–62%",
+        "小布的手": "x=54–84%，y=38–68%",
+        "双腿摆出车外（中段）": "x=24–82%，y=30–94%",
+        "鞋底落地区（结尾）": "x=46–94%，y=62–96%",
+        "床车橙色车轮": "x=0–24%，y=52–96%"
+      }
+    },
+    {
+      "id": "S22",
+      "start": 49.7,
+      "end": 53.0,
+      "dur": 3.3,
+      "title": "“你几点起的？这么精神。”——“刚起啊。”",
+      "mode": "i2v",
+      "first_frame": "frames/S22_first.jpg",
+      "image_prompt": {
+        "zh": "平视中景，浅景深，金橙晨光。写字楼入口广场上，两个人并排走在画面前景：左侧是男同事（约30岁、微乱黑色短发、圆脸、细框眼镜、带点胡茬，皱巴巴的白衬衫配松垮深蓝领带，背黑色单肩包），右手拿着咬了一口的白胖包子，正侧头瞪大眼睛看着右边；右侧是米娅（高丸子头带橙色发圈、琥珀色圆框眼镜、青绿色短款羽绒服、米白高领、橙棕色斜挎包斜过胸前），双手捧着一只白色带盖外带咖啡杯，神情轻松、嘴角带一点小得意；两人身后是高大的玻璃幕墙写字楼、旋转门、暖光立柱和成排金叶行道树，穿西装的上班族来来往往，远处高塔在晨光中若隐若现。高细节 3D 动画电影质感（皮克斯/梦工厂式圆润造型与夸张表演），PBR 材质、柔和次表面散射与体积光，浅景深，奶油白、暖橙、金棕与墨绿/青绿配色，16:9 宽银幕，电影级暖金晨光。",
+        "en": "Eye-level two-shot, shallow depth of field, golden morning light. On the office forecourt, two people walk side by side in the foreground: at left, the male colleague (East Asian man around 30, slightly messy short black hair, round face, thin-rimmed glasses, light stubble, rumpled white shirt with a loose navy tie, black shoulder bag) holds a half-eaten white steamed bun in his right hand and stares wide-eyed at the woman to his right; at right, Mia (messy high bun with orange scrunchie, amber round glasses, teal cropped puffer jacket, cream turtleneck, orange-brown crossbody bag across her chest) cradles a white lidded takeaway coffee cup in both hands, relaxed with a hint of a smug smile. Behind them: the tall glass office facade, revolving door, warm bollards, rows of golden autumn trees, office workers in suits passing by, distant towers faint in the morning glow. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
+      },
+      "video_prompt": {
+        "zh": "平视中景，镜头轻微后拉保持两人同框，最后定住。0–0.55秒：男同事脚步一顿，侧头瞪大眼睛看向米娅，举了举手里咬了一口的包子，用疲惫又难以置信的语气问：“你几点起的？这么精神。”米娅停下半步，转头看他，脸上挂着轻松的笑；0.55–1.25秒：米娅耸了一下肩，把咖啡杯往嘴边送了送，笑着答：“刚起啊。”说完抿了一口咖啡，满足地眯了眯眼；1.25–1.8秒：米娅朝男同事俏皮地点了下头，脚步轻快地绕向画面右侧的旋转门走去，高丸子头与橙色挎包随步伐轻轻晃动；1.8–2.4秒：男同事举着包子僵在原地，目光追着她的背影，嘴巴微张；2.4–3.3秒：他低头看看自己手里的包子，又抬头望向旋转门方向，一脸“这也可以？”的震惊与茫然，缓缓跟着往前走，米娅已经走进大楼，画面定格在他怀疑人生的脸上。",
+        "en": "Eye-level medium two-shot, camera eases back slightly to keep both in frame, then holds. 0-0.55s: the male colleague stops mid-step, turns and stares wide-eyed at Mia, lifting his half-eaten bun, and asks in a tired, incredulous voice: 'When did you get up? You're so energetic!' Mia halts half a step, turns to him with a relaxed smile; 0.55-1.25s: she gives a tiny shrug, raises the coffee cup toward her lips, and answers with a grin: 'Just got up.' She takes a sip and closes her eyes in satisfaction; 1.25-1.8s: with a cheeky little nod she steps lightly toward the revolving door at frame right, her high bun and orange bag bobbing with each step; 1.8-2.4s: the male colleague freezes with the bun in hand, eyes following her, mouth slightly open; 2.4-3.3s: he looks down at his bun, then back up toward the revolving door, bewildered and amazed, and slowly starts walking after her while Mia disappears inside; the shot settles on his crisis of confidence."
+      },
+      "negative_prompt": {
+        "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
+        "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
+      },
+      "audio": {
+        "zh": "写字楼广场清晨环境声、行人脚步声、旋转门轻轻转动的“呼——”和远处城市底噪；男同事疲惫又震惊的年轻男声；米娅清亮松快的年轻女声；结尾咖啡杯轻碰与脚步远去；配乐在“刚起啊”处给一个俏皮的收束音。"
+      },
+      "evidence": {
+        "frames": [
+          "frames/S22_first.jpg",
+          "frames/S22_mid.jpg",
+          "frames/S22_last.jpg"
+        ],
+        "confidence": "direct",
+        "facts": [
+          "开场男同事在左、米娅在右，并肩走在玻璃写字楼入口前；男同事形象：皱白衬衫、松垮深蓝领带、黑包、细框眼镜、乱黑短发，右手拿咬过的包子；米娅穿青绿色羽绒服、高丸子头、戴眼镜，双手捧咖啡杯。",
+          "男同事从惊讶转为目瞪口呆；米娅轻松回答后抿咖啡，转身向右进入大楼离开画面。",
+          "结尾男同事独自留在原地，低头看包子又抬头望向入口。"
+        ],
+        "uncertainties": [
+          "Whisper large-v3-turbo 中文转写为：45.5–47.3s 小布“早上好主人 / 该起床了”；49.3–50.9s“你几点起的 这么精神”；50.9–51.8s“刚起啊”。男问女答的说话人归属是根据剧情与口型推断，并非带说话人标注的原始字幕。",
+          "男同事手中食物按外形判断为包子/馒头类；结尾他是否开口说话不可辨。"
+        ]
+      },
+      "muse": {
+        "logline": "男同事举着包子震惊地问：“你几点起的？这么精神。”米娅轻松一笑、抿了口咖啡：“刚起啊。”然后轻快走进大楼，留他一个人在原地怀疑人生。",
+        "character": "米娅（通勤造型）：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松卷发扎成带橙色发圈的高丸子头并垂下卷曲碎发，戴琥珀色圆框眼镜；米白罗纹高领毛衣、青绿色短款绗缝羽绒服、橙棕色斜挎小包（橙色肩带斜跨胸前）、深炭灰阔腿牛仔裤、奶油色橙条中筒袜、奶油白橙拼色复古运动鞋。 男同事：约 30 岁的东亚男性，微乱的黑色短发、圆脸、细框眼镜、带一点没睡醒的胡茬；穿皱巴巴的白色长袖衬衫（袖子挽到小臂）、松松垮垮的深蓝领带、黑色单肩包；右手捏着一个咬了一口的白胖包子，神情疲惫又震惊。",
+        "setting": "现代玻璃幕墙写字楼入口广场：高大的蓝灰色玻璃塔楼、金色灯带与旋转门、入口两侧的暖光立柱和盆栽，前面是印着秋日树影的湿润石材地面；周围有穿风衣或西装的上班族走过，金叶行道树和远处的城市高塔浸在暖金晨光里。 玻璃幕墙与旋转门位于两人身后中央偏右，左侧与远处有金叶行道树、暖光立柱和盆栽；背景上班族虚化但仍可见，城市电视塔在晨雾中。",
+        "beats": [
+          "0–0.55秒：男同事停步侧头瞪眼，举着咬过的包子问：“你几点起的？这么精神。”米娅停下转头看他，轻松微笑。",
+          "0.55–1.25秒：米娅耸耸肩，举杯答：“刚起啊。”抿一口咖啡，满足地眯眼。",
+          "1.25–1.8秒：她俏皮点头，轻快走向画面右侧旋转门进入大楼，发髻和橙包晃动。",
+          "1.8–2.4秒：男同事举着包子僵住，目光追着她。",
+          "2.4–3.3秒：他低头看包子，再抬头望向入口，一脸震惊茫然，慢慢迈步，画面定格在他脸上。"
+        ],
+        "camera": "平视中景双人同框，镜头极缓慢后拉保持两人，最后定格；不硬切。",
+        "sound": "对白（近景清晰、对口型）：男同事：“你几点起的？这么精神。” 米娅：“刚起啊。” 环境音：广场晨间底噪、行人脚步、旋转门轻转、咖啡微响；配乐结尾俏皮一挑。",
+        "restrictions": "男同事保持皱白衬衫、松垮深蓝领带、黑包、细框眼镜与乱短发，包子始终在他手里；米娅服装、眼镜、高丸子头与咖啡杯保持一致；对白期间男同事张嘴、米娅嘴唇同步，最后米娅走向右侧旋转门离开画面，男同事留在画面中；不生成字幕、公司名称或水印；底片纯净。"
+      },
+      "framing_grid": {
+        "男同事": "x=4–46%，y=8–100%",
+        "米娅": "x=52–94%，y=6–100%",
+        "米娅咖啡杯": "x=56–76%，y=42–68%",
+        "男同事包子": "x=12–36%，y=46–72%",
+        "背景旋转门与玻璃楼": "x=30–94%，y=0–84%"
+      },
+      "dialogue": {
+        "speaker": "男同事 / 米娅",
+        "text_zh": "男同事：“你几点起的？这么精神。” 米娅：“刚起啊。”",
+        "text_en": "Male colleague: 'When did you get up? You're so energetic!' Mia: 'Just got up.'",
+        "start_rel": 0.05,
+        "end_rel": 2.15,
+        "voice": "男声：二十多岁至三十岁，疲惫、难以置信；女声：二十五岁左右，清亮、松快、带一点小得意",
+        "lip_sync": true,
+        "lines": [
+          {
+            "speaker": "男同事",
+            "start_rel": 0.08,
+            "end_rel": 1.2,
+            "text_zh": "你几点起的？这么精神。",
+            "text_en": "When did you get up? You're so energetic!"
+          },
+          {
+            "speaker": "米娅",
+            "start_rel": 1.25,
+            "end_rel": 2.1,
+            "text_zh": "刚起啊。",
+            "text_en": "Just got up."
+          }
+        ]
+      }
+    }
+  ],
+  "generation_groups": [
+    {
+      "id": "G01",
+      "title": "起床拉扯：闹钟、抽被、刷牙、拉伸",
+      "shot_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G02",
+      "title": "洁面与上妆：刷牙、透明罩滚刷、边哈欠边化妆",
+      "shot_ids": [
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G03",
+      "title": "造型完成：丸子头、两段换装、掖回被窝",
+      "shot_ids": [
+        "S08",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G04",
+      "title": "床车启程：变车、穿窗上高架、螺旋车流",
+      "shot_ids": [
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G05",
+      "title": "早高峰：路口绿灯、疾驰掖被角",
+      "shot_ids": [
+        "S15",
+        "S16"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G06",
+      "title": "加速与抵达前：床车长龙、被窝飞行",
+      "shot_ids": [
+        "S17",
+        "S18"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G07",
+      "title": "到站：仰望高楼、咖啡唤醒、下摇到球鞋落地",
+      "shot_ids": [
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "target_model": "muse"
+    },
+    {
+      "id": "G08",
+      "title": "结尾对白：“你几点起的？这么精神。”——“刚起啊。”",
+      "shot_ids": [
+        "S22"
+      ],
+      "target_model": "muse"
+    }
+  ]
+}

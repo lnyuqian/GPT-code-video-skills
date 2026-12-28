@@ -5,7 +5,8 @@ description: >-
   当用户需要以下任一任务时激活本技能：(1) 拆解参考视频、鉴定镜头制作来源与后期改造痕迹、导出波形与 BPM 卡点、慢放抓帧高速瞬间、反推 AI 图像/视频提示词或纯代码动效规格，并产出 DOSSIER.md 拆片档案与 viewer.html/PDF 报告；
   (2) 高保真复刻或换主体二创参考视频（含实图优先与商品 8 维目视比对、虚构人物定妆与同场景连贯控制、原生对口型连续录制、干净底片与代码分层合成、本地时间线重组及 6 项交付门禁）；
   (3) 零付费 API 纯代码制作 1080p/60fps 有声 2D/3D 动画、产品宣传片、科普解说、动效 Logo 或 MV；
-  (4) 按场景检索开源代码视频引擎与 GitHub 最新高星视频工具并做本地安全自检。
+  (4) 按场景检索开源代码视频引擎与 GitHub 最新高星视频工具并做本地安全自检；
+  (5) 把逐镜反推结果整理成可校验、可直接复制的「分镜图提示词 × 视频提示词交付包」，校验时间轴与字段完整性并适配 Muse / Seedance / 可灵 / Veo 等目标模型。
 ---
 
 # Video Code Studio — 全栈 AI 代码视频导演与逆向反推工作台
@@ -28,8 +29,9 @@ description: >-
 | 05 | 双语提示词生产蓝图 | 静态防错清单、商品/人物/同场/原生同步对白/纯代码结构化蓝图与确认/验收模版 | [05-bilingual-prompt-blueprints.md](./guides/05-bilingual-prompt-blueprints.md) |
 | 06 | 纯代码导演 6 步 SOP | Canvas 2D / Remotion / HyperFrames / Manim / Three.js 选型、视觉自检与立体声对轨 | [06-code-video-director-sop.md](./guides/06-code-video-director-sop.md) |
 | 07 | 开源生态 8 赛道与安全 | 8 大视频技术赛道、离线索引 + GitHub `--live` 实时检索与 5 项本地安全核查红线 | [07-open-source-video-ecosystem.md](./guides/07-open-source-video-ecosystem.md) |
+| 08 | 分镜图 × 视频提示词交付包 | `prompt_pack.json` 契约、时间轴校验、逐镜图/视频词分层、模型加壳与多镜分组 | [08-storyboard-prompt-pack.md](./guides/08-storyboard-prompt-pack.md) |
 
-- **内置零依赖工具**：[video_analyzer.py](./scripts/video_analyzer.py) ｜ [skill_finder.py](./scripts/skill_finder.py) ｜ [ecosystem_index.json](./data/ecosystem_index.json)
+- **内置零依赖工具**：[video_analyzer.py](./scripts/video_analyzer.py) ｜ [prompt_pack.py](./scripts/prompt_pack.py) ｜ [skill_finder.py](./scripts/skill_finder.py) ｜ [ecosystem_index.json](./data/ecosystem_index.json)
 
 ---
 
@@ -37,6 +39,7 @@ description: >-
 
 ```bash
 ANALYZER=~/.agents/skills/video-code-studio/scripts/video_analyzer.py
+PROMPTPACK=~/.agents/skills/video-code-studio/scripts/prompt_pack.py
 FINDER=~/.agents/skills/video-code-studio/scripts/skill_finder.py
 
 # 1) 视频逆向拆解、可视化 6 语言报告、慢放抓帧与本地时间线重组
@@ -48,7 +51,11 @@ python3 "$ANALYZER" assemble out/ref                             # 重建静态/
 python3 "$ANALYZER" export-pdf out/ref                           # 静默导出可打印 viewer.pdf
 python3 "$ANALYZER" config set lang zh-CN                        # 持久化默认语言（zh-CN/zh-TW/en/es/ru/ja）
 
-# 2) 开源视频生态检索（离线 8 赛道精选 + GitHub 公开仓库实时联网搜索）
+# 2) 分镜图提示词 × 视频提示词交付包（零依赖、可校验、可直接复制）
+python3 "$PROMPTPACK" validate out/ref/prompt_pack.json         # 时间轴 / 字段 / 分组校验
+python3 "$PROMPTPACK" build out/ref/prompt_pack.json -o out/ref/prompt_pack --targets all
+
+# 3) 开源视频生态检索（离线 8 赛道精选 + GitHub 公开仓库实时联网搜索）
 python3 "$FINDER" --stats --lang zh-CN
 python3 "$FINDER" -t engines --lang zh-CN
 python3 "$FINDER" --live -q "remotion video agent skill" --min-stars 50 --lang en
@@ -74,6 +81,7 @@ python3 "$FINDER" --audit-checklist --lang zh-CN
    - 商品镜头坚持「实图优先」与无他人人脸矩形裁切，附 8 字段正面事实卡与 8 维目视比对（二次失真强制回退实图动效）；角色默认新建虚构人脸并分离「脸部肖像 × 同场定妆」；连续说话合并为连贯原生对口型录制段；发起付费生成前先提交单条一次性预算与提示词确认单。
    - 换主体先写 `swap_plan.yaml` 校验动作物理可行性；替换镜头就绪后写入 `assembly/sources.json` 并运行 `assemble` 拼装成片；纯代码镜头无缝移交下方**路径 C**。
 5. **6 重终验门禁**：围绕口播转写匹配度（`≥85%`）、总时长偏差、商品 8 维比对、同场与小窗头肩检查、切口转场与字幕可读性（字高 `≥2%`）及诚实留痕完成终验并输出 `DELIVERY_QA.md`。
+6. **交付提示词包**：按 [08-storyboard-prompt-pack.md](./guides/08-storyboard-prompt-pack.md) 把每镜写成 `image_prompt`（首帧定格）与 `video_prompt`（带时间码动态），写入 `prompt_pack.json`，运行 `prompt_pack.py build` 得到分镜图提示词、Muse/Seedance/可灵/Veo 逐镜或同构视频提示词与生成清单。时间轴或字段有错时先修正再生成，禁止带 `<pending>` 占位符进入生成。
 
 ### 路径 C：零付费 API 纯代码自主导演成片 SOP
 严格遵循 [06-code-video-director-sop.md](./guides/06-code-video-director-sop.md) 的 6 步确定性闭环：

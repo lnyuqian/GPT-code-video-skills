@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "project": {
+    "title": "示例：晨间唤醒",
+    "source_url": "https://example.com/reference",
+    "source_duration": 3.0,
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "source_fps": 30,
+    "target_models": ["muse", "seedance", "kling", "veo", "generic"],
+    "style_bible_zh": "暖色电影感 3D 动画，奶油橙与墨绿配色，柔和晨光穿过格子窗。",
+    "style_bible_en": "Warm cinematic 3D animation with cream-orange and forest-green palette; soft morning sun through grid windows.",
+    "method_note": "模板只示范字段；真实镜头请先从成片逐镜取证，再写成事实+推断可分离的提示词。"
+  },
+  "assets": {
+    "characters": [
+      {
+        "id": "MIA",
+        "name": "米娅",
+        "bible_zh": "二十多岁的年轻女性，深棕色蓬松卷发，圆框眼镜，米白条纹睡衣；动作慵懒但表情灵动。",
+        "bible_en": "Young woman in her twenties, voluminous dark-brown curls, round glasses, cream striped pajamas; languid but expressive."
+      }
+    ],
+    "locations": [
+      {
+        "id": "BEDROOM",
+        "name": "晨光卧室",
+        "bible_zh": "墨绿色墙板与格子窗的复古卧室，奶油色床头，橙白格纹被褥，桌上暖色台灯与绿植。",
+        "bible_en": "Vintage bedroom with forest-green wall panels, grid windows, cream headboard, orange gingham bedding, warm table lamp and plants."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "start": 0.0,
+      "end": 3.0,
+      "dur": 3.0,
+      "title": "她在晨光里继续睡",
+      "mode": "i2v",
+      "first_frame": "frames/S01_first.jpg",
+      "image_prompt": {
+        "zh": "近景平视，年轻卷发女性侧卧在橙白格纹被窝里闭眼熟睡，圆框眼镜尚未戴，前景圆润奶油色电子闹钟显示 7:00，背景是墨绿色墙板、格子窗与暖色台灯，柔和金色晨光从左侧入画，浅景深，暖橙与奶油色调，高细节 3D 动画电影质感。",
+        "en": "Eye-level close shot of a young woman with voluminous dark curls sleeping on her side under an orange gingham quilt, round glasses off, a rounded cream alarm clock in the foreground reading 7:00, forest-green wall panels, grid windows and warm table lamp behind, soft golden morning light from camera left, shallow depth of field, warm orange and cream palette, detailed cinematic 3D animation."
+      },
+      "video_prompt": {
+        "zh": "固定机位近景，不推拉不摇移。0–1.5秒：女生闭眼均匀呼吸，卷发随呼吸轻轻起伏；1.5–3.0秒：闹钟橙色数字轻轻闪了一下，她睫毛微动、皱了下鼻子，却没有醒，反而把脸往枕头里埋了埋。全程暖光稳定，被面只做轻微呼吸起伏。",
+        "en": "Locked-off close shot, no push-in or pan. 0-1.5s: she breathes slowly with eyes closed, curls rising and falling; 1.5-3.0s: the orange alarm digits blink once, her lashes twitch and she wrinkles her nose without waking, nuzzling deeper into the pillow. Warm light stays steady; only subtle breathing motion in the quilt."
+      },
+      "negative_prompt": {
+        "zh": "睁眼，起床，换脸，多指，闹钟数字乱跳，镜头抖动，画面闪烁，字幕，水印",
+        "en": "eyes open, getting up, face swap, extra fingers, jumping clock digits, camera shake, flicker, subtitles, watermark"
+      },
+      "audio": {
+        "zh": "安静卧室底噪，轻柔均匀的呼吸声，末尾一声短促的电子闹钟「嘀」。"
+      },
+      "dialogue": {
+        "speaker": "无",
+        "text_zh": "",
+        "text_en": ""
+      },
+      "framing_grid": {
+        "MIA 脸部": "x=42–92%，y=22–88%",
+        "电子闹钟": "x=3–30%，y=64–96%"
+      },
+      "evidence": {
+        "frames": ["frames/S01_first.jpg", "frames/S01_mid.jpg", "frames/S01_last.jpg"],
+        "confidence": "direct",
+        "note": "本例为字段模板，不绑定真实参考片。"
+      },
+      "muse": {
+        "logline": "清晨七点闹钟响了一下，她不想醒，把脸埋回枕头。",
+        "character": "米娅：二十多岁年轻女性，深棕色蓬松卷发，圆框眼镜未戴，米白条纹睡衣；慵懒灵动。",
+        "setting": "墨绿色墙板与格子窗的复古卧室，橙白格纹被褥，前景奶油色圆角电子闹钟显示 7:00；金色晨光。",
+        "beats": [
+          "0–1.5秒：她闭眼均匀呼吸，卷发随呼吸轻颤，镜头完全固定。",
+          "1.5–2.4秒：闹钟橙色数字轻闪一下，她睫毛微动、皱了皱鼻子。",
+          "2.4–3.0秒：她没有睁眼，把脸更深地埋进枕头，被面微微起伏。"
+        ],
+        "camera": "近景平视，固定机位，无推拉摇移，禁数字变焦。",
+        "sound": "安静卧室底噪，轻柔呼吸声，末尾一声短促电子「嘀」。",
+        "restrictions": "不睁眼、不起床；闹钟读数字形保持 7:00；手指不出现；无字幕无水印；底片纯净。"
+      }
+    }
+  ],
+  "generation_groups": [
+    {
+      "id": "G01",
+      "title": "晨间开场（示例）",
+      "shot_ids": ["S01"],
+      "target_model": "muse"
+    }
+  ]
+}

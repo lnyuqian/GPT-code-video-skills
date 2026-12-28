@@ -24,7 +24,17 @@ from analyzer_render import fmt_tc
 
 
 def run_cmd(cmd):
-    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    # Windows 上 subprocess 的 text=True 默认按系统代码页（简中为 cp936）解码；
+    # ffprobe/ffmpeg 实际输出 UTF-8。中文路径会被解成错字节，甚至让 JSON 里的
+    # `\\` 变成非法转义（Invalid \escape）。显式固定 UTF-8，避免随宿主 locale 漂移。
+    proc = subprocess.run(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     return proc.returncode, proc.stdout, proc.stderr
 
 

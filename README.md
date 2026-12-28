@@ -97,6 +97,12 @@
    - 从交付规格体检、帧精确分镜排期、无状态确定性渲染（HTML5 Canvas 2D / Remotion / HyperFrames / Manim / Three.js）、**强制关键帧视觉自检**、Python/NumPy 程序化 48kHz 立体声配乐音效对轨，到多核并行封装与 `ffprobe` 终验的全链路指南。
 5. **全栈 6 语种自由切换体验**
    - 仓库文档（`README.md` + `i18n/`）、两大 Python CLI 工具（`--lang`）、本地记忆配置（`config set lang`）与交互网页报告（`viewer.html`）全面支持 **简体中文、繁體中文、English、Español、Русский、日本語** 自由切换。
+6. **分镜图提示词 × 视频提示词交付包（`scripts/prompt_pack.py`，本 Fork 新增）**
+   - 把逐镜反推结果写入一份 `prompt_pack.json`，校验时间轴连续覆盖、`dur/end-start`、必填中英文字段、占位符、I2V 首帧引用与多镜分组时长上限；出错即返回退出码 2，不产出半成品。
+   - `build` 一键渲染「分镜图提示词.md」、适配 Muse / Seedance / 可灵 / Veo / 通用模型的视频提示词、可选多镜连生分组、`generation_manifest.json`（含证据帧 SHA-256）与 `validation_report.json`。
+   - 吸收多个项目的可移植长处：分档提示词与跨文档时长一致（drama-skills）、Muse 六段式与显式时长（muse-video-prompt-skill）、10% 网格构图锚点（muse-video-replica）、T2V/I2V/FLF2V 与证据哈希（video-prompt-reverse）、逐镜流水线（prompt-lens）、Seedance `@图片1` 参考绑定（seedance2-skill）、疑点驱动复核清单（minimax-h3-video-reverse-skill）。
+   - 修复 Windows 下 `ffprobe` JSON 因系统代码页（cp936）误解码中文路径而报 `Invalid \escape` 的问题；全部脚本仅依赖 Python 标准库。
+   - 规范与用法见 [guides/08-storyboard-prompt-pack.md](./guides/08-storyboard-prompt-pack.md)，模板见 `examples/`，测试见 `tests/test_prompt_pack.py`。
 
 ---
 
@@ -111,6 +117,7 @@
 | 05 | 🎯 双语提示词生产蓝图 | 提交前静态防错、商品/人物/同场/同步口播/纯代码结构化蓝图与确认单 | [05-bilingual-prompt-blueprints.md](./guides/05-bilingual-prompt-blueprints.md) |
 | 06 | 🎬 纯代码导演 6 步 SOP | 技术栈选型矩阵、确定性渲染、视觉自检、程序化立体声与 `ffprobe` 终验 | [06-code-video-director-sop.md](./guides/06-code-video-director-sop.md) |
 | 07 | 🌐 开源视频生态与安全 | 8 大赛道选型、离线索引 + GitHub 实时联网检索与 5 项本地安全红线 | [07-open-source-video-ecosystem.md](./guides/07-open-source-video-ecosystem.md) |
+| 08 | 🎞️ 分镜图 × 视频提示词交付包 | `prompt_pack.json` 契约、时间轴/字段校验、逐镜首帧图词与视频词、模型适配与多镜分组 | [08-storyboard-prompt-pack.md](./guides/08-storyboard-prompt-pack.md) |
 
 ---
 
@@ -131,6 +138,7 @@
 │   ├── video_analyzer.py                      # 零依赖视频取证、3 级拆片档案、6 语言交互报告、慢放与拼装主入口
 │   ├── analyzer_forensics.py                  # 媒体封装、音频波形/BPM、切镜与像素信号取证模块
 │   ├── analyzer_render.py                     # 3 级 DOSSIER.md 拆片档案与 6 语种 viewer.html 渲染模块
+│   ├── prompt_pack.py                         # 分镜图/视频提示词包校验、渲染与生成清单（本 Fork 新增）
 │   └── skill_finder.py                        # 零依赖 6 语言开源视频工具检索器（离线索引 + GitHub 实时搜索）
 ├── data/
 │   ├── ecosystem_index.json                   # 8 大赛道开源视频引擎、框架与 Agent 工具双语精选索引
@@ -142,7 +150,10 @@
     ├── 04-production-fidelity-standards.md    # 高保真视频复刻工程标准
     ├── 05-bilingual-prompt-blueprints.md      # 中英双语提示词生产蓝图库
     ├── 06-code-video-director-sop.md          # 纯代码自主导演 6 步 SOP
-    └── 07-open-source-video-ecosystem.md      # 开源视频生态 8 赛道与安全核查
+    ├── 07-open-source-video-ecosystem.md      # 开源视频生态 8 赛道与安全核查
+    └── 08-storyboard-prompt-pack.md           # 分镜图 × 视频提示词交付包规范
+├── examples/                                  # prompt_pack 模板与《谁说上班要起床》实战示例
+└── tests/test_prompt_pack.py                  # 零依赖单元测试（时间轴、字段、分组、CLI）
 ```
 
 ---
@@ -162,7 +173,7 @@ git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.claude/skil
 git clone https://github.com/zhenbai123/GPT-code-video-skills.git ~/.codex/skills/video-code-studio
 ```
 
-> 豆包工作（电脑版工作模式）、千问（Qwen Code / 百炼 Agent）、MiniMax（MiniMax Agent / Coding Plan）、Kimi（Kimi Code / Kimi Agent）同样支持直接加载本仓库中的 `SKILL.md`、7 份核心手册（`guides/`）与零依赖 Python 工具脚本。
+> 豆包工作（电脑版工作模式）、千问（Qwen Code / 百炼 Agent）、MiniMax（MiniMax Agent / Coding Plan）、Kimi（Kimi Code / Kimi Agent）同样支持直接加载本仓库中的 `SKILL.md`、8 份核心手册（`guides/`）与零依赖 Python 工具脚本。
 
 ### 2. 命令行直接使用（零 pip 依赖 · 支持 6 语种自由切换）
 
@@ -178,7 +189,12 @@ python3 scripts/video_analyzer.py assemble out/ref
 python3 scripts/video_analyzer.py export-pdf out/ref
 python3 scripts/video_analyzer.py config set lang zh-CN
 
-# ② 检索开源视频工具（离线 8 赛道精选 + GitHub 公开仓库实时联网搜索）
+# ② 分镜图提示词 × 视频提示词交付包（本 Fork 新增）
+python3 scripts/prompt_pack.py validate out/ref/prompt_pack.json
+python3 scripts/prompt_pack.py build out/ref/prompt_pack.json -o out/ref/prompt_pack --targets all
+python3 -m unittest discover -s tests -p "test_prompt_pack.py" -v
+
+# ③ 检索开源视频工具（离线 8 赛道精选 + GitHub 公开仓库实时联网搜索）
 python3 scripts/skill_finder.py --stats --lang zh-CN
 python3 scripts/skill_finder.py -t engines --lang zh-CN
 python3 scripts/skill_finder.py --live -q "remotion video agent skill" --min-stars 50 --lang en
