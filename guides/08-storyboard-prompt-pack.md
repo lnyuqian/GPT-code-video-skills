@@ -123,6 +123,7 @@
 ## 五、生成与返修工作流
 
 1. `python scripts/video_analyzer.py analyze ref.mp4 -o out/ref --lang zh-CN`：拿到切镜、逐镜三帧与证据。
+   > ⚠️ 自动切镜只是**候选**：基于 scene 阈值的检测在快动作、遮挡擦镜处可能误切或漏切。本仓库在 X 的 53s 示例上自动得到 24 段，经逐帧差值峰值与高密帧拼图复核后实为 **22 镜**（20 个硬切 + 1 次衣物擦镜转场，另有 3 处误切、1 处漏切）。写 `prompt_pack.json` 前必须核对切点；`is_duration_split` 也只在确认是同一连续镜头时使用。
 2. 按 `guides/01..03` 做视觉审片与事实记录：区分「画面直接可见」「推断」「未知」，不要把猜测写成事实。
 3. 为每镜写 `image_prompt`（首帧定妆）与 `video_prompt`（动态脚本），补 `audio` / `dialogue` / `framing_grid` / `muse` 等块。
 4. `python scripts/prompt_pack.py validate out/ref/prompt_pack.json`：先把时间轴与字段错误清零。
