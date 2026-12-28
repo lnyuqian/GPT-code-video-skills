@@ -7,7 +7,7 @@
     "source_post": "谁说上班要起床｜muse 一次生成成功（2026-12-27）",
     "source_duration": 53.0,
     "aspect_ratio": "16:9",
-    "resolution": "2560x1440（源片）；本机下载分析用 1280x720",
+    "resolution": "2560x1440（本机下载的是 2560x1440 源片；交付证据帧缩为 1280x720）",
     "source_fps": 30,
     "target_models": [
       "muse",
@@ -83,15 +83,15 @@
         "en": "Extreme close-up, warm golden morning. Mia (woman in her mid-20s, fair round face, long voluminous dark-brown curls loose, no glasses, cream pajamas with thin orange piping) sleeps on her side on a cream pillow, hands tucked under her cheek, eyes closed, one curl falling across her face; plush orange-and-white gingham quilt corner in the lower-right foreground; on the wooden nightstand in the lower-left foreground sits a rounded cream digital alarm clock, orange seven-segment digits clearly reading '6:59' facing camera; blurred forest-green bedroom, warm lamp and golden arched-window bokeh behind. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
       },
       "video_prompt": {
-        "zh": "固定机位大特写，无推拉摇移。0–1.0秒：一根奶油白配橙色的细长机器人手指从画面左上角轻轻探入，向右下伸向闹钟顶部；1.0–1.3秒：指尖按下闹钟顶部橙色按钮，数码管“6:59”翻成“7:00”，发出一声很轻的电子提示音；1.3–2.0秒：手指悄悄缩回画外，米娅始终闭眼，嘴角浮起一点满足的睡意微笑，卷发随呼吸轻颤。",
-        "en": "Locked-off extreme close-up, no push-in or pan. 0-1.0s: a slender cream-white robot finger with orange joints gently enters from the upper-left and reaches down toward the clock; 1.0-1.3s: the fingertip presses the clock's orange top button and the digits flip from '6:59' to '7:00' with a tiny soft electronic beep; 1.3-2.0s: the finger quietly withdraws off-frame, Mia's eyes remain closed, a tiny contented sleepy smile appears, her curls trembling with each breath."
+        "zh": "固定机位大特写，无推拉摇移。0–0.3秒：奶油白圆角电子闹钟的橙色七段数码管自己从“6:59”跳成“7:00”，此时画面里没有手指；0.3–0.8秒：闹钟顶部橙色按钮旁亮起微弱指示光，响起两声轻快的双音电子提示音，米娅仍闭眼睡着，睫毛微微动了动；0.8–1.1秒：一根奶油白配橙色关节的细长机器人手指从画面上方探入，轻轻按下闹钟顶部橙色按钮，把提示音按停；1.1–2.0秒：手指悄悄缩回画外，米娅始终闭眼，嘴角放松浮起一点满足的睡意微笑，卷发随呼吸轻颤。",
+        "en": "Locked-off extreme close-up, no push-in or pan. 0-0.3s: the orange seven-segment digits on the rounded cream alarm clock flip by themselves from '6:59' to '7:00', with no finger in frame yet; 0.3-0.8s: a faint indicator light glows beside the orange top button and two light two-tone electronic beeps sound while Mia sleeps on, lashes barely fluttering; 0.8-1.1s: a slender cream-white robot finger with orange joints enters from above and gently presses the orange top button, silencing the beeps; 1.1-2.0s: the finger quietly withdraws off-frame, Mia's eyes remain closed, a tiny contented sleepy smile appears, her curls trembling with each breath."
       },
       "negative_prompt": {
         "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
         "en": "face swap, identity or hairstyle drift, wrong outfit, extra or missing fingers or arms, clipping or broken robot arms, warped limbs, flickering or melting background, garbled text, camera shake, sudden dark frames, extra people, subtitles, captions, watermarks, logos, stickers, borders"
       },
       "audio": {
-        "zh": "安静卧室底噪，轻柔均匀的呼吸声；约 1.0 秒处一声短促、温和的电子提示音，随后恢复安静。"
+        "zh": "安静卧室底噪，轻柔均匀的呼吸声；约 0.45 秒与 0.70 秒各一声短促的双音电子提示音；约 1.0 秒处手指按下时有极轻的一声“嗒”，随后恢复安静。"
       },
       "evidence": {
         "frames": [
@@ -101,31 +101,32 @@
         ],
         "confidence": "direct",
         "facts": [
-          "开场闹钟橙色数码管读数为 6:59。",
-          "约 1 秒处一根奶油白/橙色机器人手指入画，按下闹钟顶部按钮，读数翻成 7:00。",
-          "米娅全程闭眼保持侧卧，结尾嘴角轻微笑意。"
+          "开场 f0–f6（0–0.2s）闹钟读数为 6:59。",
+          "约 0.3 秒起读数已自己跳成 7:00，此时画面中没有手指接触。",
+          "约 0.8–1.1 秒一根奶油白/橙色机器人手指从上方入画，按下顶部橙色按钮；米娅全程闭眼，结尾嘴角浮出轻微笑意。"
         ],
         "uncertainties": [
-          "按闹钟的是小布的哪只手、是否触发真实闹铃无法仅凭这一镜确认；提示音的音色为推断。"
+          "读数在 f7–f8 之间完成切换，精确切换帧不可见；闹钟当时是否响铃、是否被按停，是根据两次提示音与手指动作推断；手指属于小布也是推断。"
         ]
       },
       "muse": {
-        "logline": "清晨 6:59，小布伸出一根手指，悄悄替她把闹钟按到 7:00，她继续安心睡。",
+        "logline": "清晨闹钟跳到 7:00 响了两声，小布伸出一根手指轻轻按停，她继续安心睡。",
         "character": "米娅：约 25 岁的年轻女性，圆润鹅蛋脸、白皙皮肤带淡粉腮红、深棕色大眼睛、深棕色蓬松长卷发（此时披散凌乱、没戴眼镜）；身穿米白色带细橙边的竖条纹长袖睡衣套装（上衣与长裤），赤脚，慵懒软糯。 小布只露出奶油白配橙色的细长手指与橙色关节。",
         "setting": "复古现代风卧室：墨绿色护墙板与雕花木柜、高挑拱形多格窗（窗外是金橙色晨光里的城市天际线）、奶油色软包床头；床上是橙白格纹毯子与米白条纹床品，木地板铺花纹地毯，暖色褶皱台灯、绿植与挂画点缀。 镜头贴近床头：左下前景是奶油白圆角电子闹钟（先显示 6:59 后变 7:00），右下前景是橙白格纹被角，米娅睡在中间奶油色枕头上，背景虚化。",
         "beats": [
-          "0–1.0秒：机器人手指从左上方探入，伸向闹钟顶部。",
-          "1.0–1.3秒：指尖按下橙色按钮，“6:59”翻成“7:00”，一声轻电子提示音。",
-          "1.3–2.0秒：手指缩回，米娅闭眼微笑，卷发随呼吸微颤。"
+          "0–0.3秒：闹钟数码管自己从“6:59”跳成“7:00”，画面里还没有手指。",
+          "0.3–0.8秒：橙色按钮旁微光，两声轻快双音电子提示音，米娅闭眼睡着。",
+          "0.8–1.1秒：机器人手指从上方探入，按下顶部橙色按钮把提示音按停。",
+          "1.1–2.0秒：手指缩回，米娅嘴角放松微笑，卷发随呼吸微颤。"
         ],
         "camera": "固定机位，大特写；禁止推拉、摇移、变焦与手持抖动。",
-        "sound": "安静卧室底噪，轻柔呼吸声；约 1.0 秒一声短促温和的电子提示音，随后安静。",
-        "restrictions": "闹钟必须保持清晰可读，读数严格由 6:59 变为 7:00；米娅不睁眼、不起身、不换脸；只出现一根机器人手指；不生成字幕、水印或多余文字；底片纯净。"
+        "sound": "安静卧室底噪，轻柔呼吸；约 0.45 和 0.70 秒两声短促双音提示音；约 1.0 秒手指按下极轻“嗒”一声，随后安静。",
+        "restrictions": "闹钟必须清晰可读，读数先在 0–0.3 秒内由 6:59 变成 7:00，随后保持 7:00；机器人手指只在 0.8 秒后入画，不得让手指按着才变字；米娅不睁眼、不起身、不换脸；只出现一根机器人手指；不生成字幕、水印或多余文字；底片纯净。"
       },
       "framing_grid": {
         "米娅脸部": "x=35–96%，y=6–88%",
         "电子闹钟": "x=2–27%，y=55–97%（数字最后一位为个位分钟）",
-        "机器人手指入画区": "x=0–20%，y=4–32%（约 1 秒入画）",
+        "机器人手指入画区": "x=0–20%，y=4–32%（约 0.8 秒后入画）",
         "橙白格纹被角": "x=55–100%，y=52–100%"
       }
     },
@@ -1353,8 +1354,8 @@
         "en": "Eye-level two-shot, shallow depth of field, golden morning light. On the office forecourt, two people walk side by side in the foreground: at left, the male colleague (East Asian man around 30, slightly messy short black hair, round face, thin-rimmed glasses, light stubble, rumpled white shirt with a loose navy tie, black shoulder bag) holds a half-eaten white steamed bun in his right hand and stares wide-eyed at the woman to his right; at right, Mia (messy high bun with orange scrunchie, amber round glasses, teal cropped puffer jacket, cream turtleneck, orange-brown crossbody bag across her chest) cradles a white lidded takeaway coffee cup in both hands, relaxed with a hint of a smug smile. Behind them: the tall glass office facade, revolving door, warm bollards, rows of golden autumn trees, office workers in suits passing by, distant towers faint in the morning glow. high-detail cinematic 3D animated feature look (Pixar/DreamWorks-style rounded shapes and exaggerated acting), PBR materials, soft subsurface scattering, volumetric light, shallow depth of field, cream-white/warm-orange/golden-brown/forest-teal palette, 16:9 widescreen, warm golden morning light."
       },
       "video_prompt": {
-        "zh": "平视中景，镜头轻微后拉保持两人同框，最后定住。0–0.55秒：男同事脚步一顿，侧头瞪大眼睛看向米娅，举了举手里咬了一口的包子，用疲惫又难以置信的语气问：“你几点起的？这么精神。”米娅停下半步，转头看他，脸上挂着轻松的笑；0.55–1.25秒：米娅耸了一下肩，把咖啡杯往嘴边送了送，笑着答：“刚起啊。”说完抿了一口咖啡，满足地眯了眯眼；1.25–1.8秒：米娅朝男同事俏皮地点了下头，脚步轻快地绕向画面右侧的旋转门走去，高丸子头与橙色挎包随步伐轻轻晃动；1.8–2.4秒：男同事举着包子僵在原地，目光追着她的背影，嘴巴微张；2.4–3.3秒：他低头看看自己手里的包子，又抬头望向旋转门方向，一脸“这也可以？”的震惊与茫然，缓缓跟着往前走，米娅已经走进大楼，画面定格在他怀疑人生的脸上。",
-        "en": "Eye-level medium two-shot, camera eases back slightly to keep both in frame, then holds. 0-0.55s: the male colleague stops mid-step, turns and stares wide-eyed at Mia, lifting his half-eaten bun, and asks in a tired, incredulous voice: 'When did you get up? You're so energetic!' Mia halts half a step, turns to him with a relaxed smile; 0.55-1.25s: she gives a tiny shrug, raises the coffee cup toward her lips, and answers with a grin: 'Just got up.' She takes a sip and closes her eyes in satisfaction; 1.25-1.8s: with a cheeky little nod she steps lightly toward the revolving door at frame right, her high bun and orange bag bobbing with each step; 1.8-2.4s: the male colleague freezes with the bun in hand, eyes following her, mouth slightly open; 2.4-3.3s: he looks down at his bun, then back up toward the revolving door, bewildered and amazed, and slowly starts walking after her while Mia disappears inside; the shot settles on his crisis of confidence."
+        "zh": "平视中景，镜头轻微后拉保持两人同框，最后定住并轻微压暗。0–0.55秒：男同事脚步一顿，侧头瞪大眼睛看向米娅，举了举手里咬了一口的包子，用疲惫又难以置信的语气问：“你几点起的？这么精神。”米娅停下半步，转头看他，脸上挂着轻松的笑；0.55–1.25秒：米娅耸了一下肩，把咖啡杯往嘴边送了送，笑着答：“刚起啊。”说完抿了一口咖啡，满足地眯了眯眼；1.25–1.8秒：米娅朝男同事俏皮地点了下头，脚步轻快地绕向画面右侧的旋转门走去，高丸子头与橙色挎包随步伐轻轻晃动；1.8–2.4秒：男同事举着包子僵在原地，目光追着她的背影，嘴巴微张；2.4–3.3秒：他低头看看自己手里的包子，又抬头望向旋转门方向，一脸“这也可以？”的震惊与茫然，缓缓跟着往前走，米娅已经走进大楼，画面定格在他怀疑人生的脸上；最后约 0.2 秒（52.8–53.0秒）画面轻轻压暗，只暗到半暗收尾，不要全黑。",
+        "en": "Eye-level medium two-shot, camera eases back slightly to keep both in frame, then holds and dims gently. 0-0.55s: the male colleague stops mid-step, turns and stares wide-eyed at Mia, lifting his half-eaten bun, and asks in a tired, incredulous voice: 'When did you get up? You're so energetic!' Mia halts half a step, turns to him with a relaxed smile; 0.55-1.25s: she gives a tiny shrug, raises the coffee cup toward her lips, and answers with a grin: 'Just got up.' She takes a sip and closes her eyes in satisfaction; 1.25-1.8s: with a cheeky little nod she steps lightly toward the revolving door at frame right, her high bun and orange bag bobbing with each step; 1.8-2.4s: the male colleague freezes with the bun in hand, eyes following her, mouth slightly open; 2.4-3.3s: he looks down at his bun, then back up toward the revolving door, bewildered and amazed, and slowly starts walking after her while Mia disappears inside; the shot settles on his crisis of confidence, then dims gently over the last 0.2 seconds (52.8-53.0s) to a half-dark ending, not full black."
       },
       "negative_prompt": {
         "zh": "人物换脸、身份或发型漂移，服装变化错误，多余或缺失的手指/手臂，机械臂穿模或断裂，肢体扭曲，背景闪烁或融化，错误文字或乱码，镜头抖动，画面突然变暗，多余人物，字幕、花字、水印、Logo、贴纸或边框",
@@ -1373,7 +1374,8 @@
         "facts": [
           "开场男同事在左、米娅在右，并肩走在玻璃写字楼入口前；男同事形象：皱白衬衫、松垮深蓝领带、黑包、细框眼镜、乱黑短发，右手拿咬过的包子；米娅穿青绿色羽绒服、高丸子头、戴眼镜，双手捧咖啡杯。",
           "男同事从惊讶转为目瞪口呆；米娅轻松回答后抿咖啡，转身向右进入大楼离开画面。",
-          "结尾男同事独自留在原地，低头看包子又抬头望向入口。"
+          "结尾男同事独自留在原地，低头看包子又抬头望向入口。",
+          "片尾自约 52.8 秒起画面逐渐变暗，末帧仅半暗，未到全黑。"
         ],
         "uncertainties": [
           "Whisper large-v3-turbo 中文转写为：45.5–47.3s 小布“早上好主人 / 该起床了”；49.3–50.9s“你几点起的 这么精神”；50.9–51.8s“刚起啊”。男问女答的说话人归属是根据剧情与口型推断，并非带说话人标注的原始字幕。",
@@ -1389,11 +1391,11 @@
           "0.55–1.25秒：米娅耸耸肩，举杯答：“刚起啊。”抿一口咖啡，满足地眯眼。",
           "1.25–1.8秒：她俏皮点头，轻快走向画面右侧旋转门进入大楼，发髻和橙包晃动。",
           "1.8–2.4秒：男同事举着包子僵住，目光追着她。",
-          "2.4–3.3秒：他低头看包子，再抬头望向入口，一脸震惊茫然，慢慢迈步，画面定格在他脸上。"
+          "2.4–3.3秒：他低头看包子，再抬头望向入口，一脸震惊茫然，慢慢迈步，画面定格在他脸上；52.8–53.0秒画面轻微压暗至半暗收尾，不全黑。"
         ],
-        "camera": "平视中景双人同框，镜头极缓慢后拉保持两人，最后定格；不硬切。",
+        "camera": "平视中景双人同框，镜头极缓慢后拉保持两人，最后定格并轻微压暗；不硬切。",
         "sound": "对白（近景清晰、对口型）：男同事：“你几点起的？这么精神。” 米娅：“刚起啊。” 环境音：广场晨间底噪、行人脚步、旋转门轻转、咖啡微响；配乐结尾俏皮一挑。",
-        "restrictions": "男同事保持皱白衬衫、松垮深蓝领带、黑包、细框眼镜与乱短发，包子始终在他手里；米娅服装、眼镜、高丸子头与咖啡杯保持一致；对白期间男同事张嘴、米娅嘴唇同步，最后米娅走向右侧旋转门离开画面，男同事留在画面中；不生成字幕、公司名称或水印；底片纯净。"
+        "restrictions": "男同事保持皱白衬衫、松垮深蓝领带、黑包、细框眼镜与乱短发，包子始终在他手里；米娅服装、眼镜、高丸子头与咖啡杯保持一致；对白期间男同事张嘴、米娅嘴唇同步，最后米娅走向右侧旋转门离开画面，男同事留在画面中；52.8–53.0 秒画面轻微压暗至半暗收尾，不要全黑；不生成字幕、公司名称或水印；底片纯净。"
       },
       "framing_grid": {
         "男同事": "x=4–46%，y=8–100%",
